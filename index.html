@@ -154,7 +154,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v27/12 d</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v27/12 f</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -172,23 +172,23 @@ select:disabled{opacity:.5}
     <div class="pop" id="pop" hidden></div>
     <section class="panel">
       <div class="grid">
-        <div><label for="scale">Escala</label><select id="scale"></select></div>
-        <div><label for="key">Tonalidade</label><select id="key"></select></div>
-        <div><label for="show">Exibir</label><select id="show"><option value="notes">Notas</option><option value="int">Intervalos</option><option value="both">Notas e interv.</option><option value="fingR">Digitação – mão direita</option><option value="fingL">Digitação – mão esquerda</option><option value="none">Nenhum</option></select></div>
-        <div><label for="start">Oitava inicial</label><select id="start"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option></select></div>
-        <div><label for="oct">Oitavas da escala</label><select id="oct"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
-        <div><label for="vis">Oitavas visíveis</label><select id="vis"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div><label for="scale">Escala</label><select id="scale" autocomplete="off"></select></div>
+        <div><label for="key">Tonalidade</label><select id="key" autocomplete="off"></select></div>
+        <div><label for="show">Exibir</label><select id="show" autocomplete="off"><option value="notes">Notas</option><option value="int">Intervalos</option><option value="both">Notas e interv.</option><option value="fingR">Digitação – mão direita</option><option value="fingL">Digitação – mão esquerda</option><option value="none">Nenhum</option></select></div>
+        <div><label for="start">Oitava inicial</label><select id="start" autocomplete="off"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option></select></div>
+        <div><label for="oct">Oitavas da escala</label><select id="oct" autocomplete="off"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div><label for="vis">Oitavas visíveis</label><select id="vis" autocomplete="off"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
         <div class="alcell"><label for="aluno">Aluno</label><div class="alc"><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resumo</button></div></div>
       </div>
       <div class="bar">
         <div class="seg" role="group" aria-label="Modo"><button id="mEst" aria-pressed="true">Estudo</button><button id="mAva" aria-pressed="false">Avaliação</button></div>
         <div class="speed">
           <div class="speed-head"><label for="bpm">Velocidade (4 notas por tempo)</label><span class="bpm"><span id="bpmv">90</span> BPM</span></div>
-          <input type="range" id="bpm" min="20" max="240" value="90">
+          <input type="range" id="bpm" autocomplete="off" min="20" max="240" value="90">
         </div>
         <div class="opts">
-          <label><input type="checkbox" id="back" checked> Subir e descer</label>
-          <label><input type="checkbox" id="loop" checked> Repetir</label>
+          <label><input type="checkbox" id="back" autocomplete="off" checked> Subir e descer</label>
+          <label><input type="checkbox" id="loop" autocomplete="off" checked> Repetir</label>
         </div>
         <div class="tmr" title="Tempo praticado (só conta enquanto a escala ou o click toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
         <button class="go" id="go">Tocar escala</button>
@@ -245,16 +245,16 @@ const scaleEl=$("scale"),keyEl=$("key"),bpmEl=$("bpm");
 SCALES.forEach((s,i)=>scaleEl.add(new Option(s.n,i)));
 FL.forEach((f,i)=>keyEl.add(new Option(SH[i]===f?f:SH[i]+" / "+f,i)));
 
-const KMIN=24, KMAX=108; let base=48; // teclado completo C1..C8
+const KMIN=21, KMAX=108; let base=48; // piano de 88 teclas, A0..C8; C4 (60) é o Dó central e A4 (69) tem 440 Hz
 const kb=$("kb"), keys={}, cx={};
 const white=[0,2,4,5,7,9,11];
-const totalW=50, ww=100/totalW;
+const totalW=52, W0=2, ww=100/totalW;
 let wc=0;
 for(let m=KMIN;m<=KMAX;m++){
   const pc=m%12, isW=white.includes(pc);
   const b=document.createElement("button");
   b.className="k "+(isW?"w":"b");
-  if(isW){ cx[m]=(wc+(m===KMAX?.5:({0:.35,4:.65,5:.35,11:.65}[pc]||.5)))*ww; b.style.left=(wc*ww)+"%"; b.style.width=ww+"%"; wc++; if(pc===0)b.textContent="C"+(Math.floor(m/12)-1); }
+  if(isW){ cx[m]=(wc+(m===KMAX?.5:({0:.35,4:.65,5:.35,11:.65}[pc]||.5)))*ww; b.style.left=(wc*ww)+"%"; b.style.width=ww+"%"; wc++; if(pc===0||m===KMIN)b.textContent=SH[pc]+(Math.floor(m/12)-1); }
   else { cx[m]=wc*ww; b.style.left=(wc*ww-ww*0.3)+"%"; b.style.width=(ww*0.6)+"%"; }
   b.setAttribute("aria-label",SH[pc]+(Math.floor(m/12)-1));
   const hit=()=>{ensure();tone(m,2.4);flash(m,400);};
@@ -303,13 +303,15 @@ $("snd").onclick=()=>{
 };
 
 /* ---------- Escala ---------- */
+let want=3; // oitava inicial escolhida
 let cur=null, seq=[], idx=0, timer=null, playing=false;
 const names=root=>FLATROOTS.includes(root)?FL:SH;
 function span(iv,n){const p=iv.slice(0,-1),o=[];for(let k=0;k<n;k++)o.push(...p.map(x=>x+12*k));o.push(12*n);return o;}
 function fitStart(root,n){
   const mx=Math.floor((KMAX-root-12*n)/12)-1, st=$("start");
   [...st.options].forEach(o=>o.disabled=+o.value>mx);
-  if(+st.value>mx){st.value=Math.max(1,mx);base=12*(+st.value+1);}
+  st.value=Math.max(1,Math.min(want,mx)); // se a escala não cabe no teclado, desce; quando couber, volta à escolhida
+  base=12*(+st.value+1);
 }
 function build(){
   const s=SCALES[+scaleEl.value], key=+keyEl.value, root=(key+(s.off||0))%12, nm=names(key), n=+$("oct").value;
@@ -412,7 +414,7 @@ function step(){
 const goTxt=()=>evalMode?"Começar":"Tocar escala";
 function start(){
   if(evalMode&&!midi.ok){askMidi();return;}
-  ensure();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prReset();
+  ensure();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prReset();scrollToStart(true);
   if(evalMode)evStart();else step();
 }
 function stop(){tmStop();playing=false;clearTimeout(timer);$("go").textContent=goTxt();mark(-1);
@@ -424,13 +426,28 @@ function refresh(){const was=playing;if(was)clearTimeout(timer);build();scrollTo
 $("go").onclick=()=>playing?stop():start();
 [scaleEl,keyEl,$("back"),$("oct")].forEach(e=>e.addEventListener("change",refresh));
 $("show").addEventListener("change",drawDots);
-window.addEventListener("resize",drawDots);
+let lastW=innerWidth;
+window.addEventListener("resize",()=>{drawDots();if(innerWidth!==lastW){lastW=innerWidth;scrollToStart(false);}}); // ao girar a tela, continua na oitava inicial
 bpmEl.addEventListener("input",()=>{$("bpmv").textContent=bpmEl.value;});
 function layoutKb(){kb.style.width=(100*totalW/(7*(+$("vis").value)))+"%";drawDots();scrollToStart(false);}
-function scrollToStart(smooth){$("kbwrap").scrollTo({left:(+$("start").value-1)*7*ww/100*kb.clientWidth,behavior:smooth?"smooth":"auto"});}
-$("start").addEventListener("change",()=>{base=12*(+$("start").value+1);refresh();scrollToStart(true);});
+function scrollToStart(smooth){$("kbwrap").scrollTo({left:(W0+(+$("start").value-1)*7)*ww/100*kb.clientWidth,behavior:smooth?"smooth":"auto"});}
+$("start").addEventListener("change",()=>{want=+$("start").value;refresh();});
 $("vis").addEventListener("change",layoutKb);
-base=12*(+$("start").value+1);
+/* As escolhas do painel ficam salvas e voltam ao abrir a página */
+const CFG=["scale","key","show","start","oct","vis","bpm","back","loop"];
+function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=k==="start"?String(want):e.type==="checkbox"?e.checked:e.value;});localStorage.setItem("ksa-cfg",JSON.stringify(o));}catch(e){}}
+function cfgLoad(){
+  let o=null;try{o=JSON.parse(localStorage.getItem("ksa-cfg"));}catch(e){}
+  if(o&&typeof o==="object")CFG.forEach(k=>{
+    const e=$(k),v=o[k];
+    if(e.type==="checkbox"){if(typeof v==="boolean")e.checked=v;}
+    else if(e.tagName==="SELECT"){if([...e.options].some(x=>x.value===v))e.value=v;}
+    else if(+v>=+e.min&&+v<=+e.max)e.value=v;
+  });
+  want=+$("start").value;$("bpmv").textContent=bpmEl.value;
+}
+CFG.forEach(k=>$(k).addEventListener("change",cfgSave));
+cfgLoad();
 build();
 layoutKb();
 $("prev").onclick=()=>$("kbwrap").scrollBy({left:-7*ww/100*kb.clientWidth,behavior:"smooth"});
