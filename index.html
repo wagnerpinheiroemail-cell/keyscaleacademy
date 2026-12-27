@@ -80,6 +80,51 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
 :root{--good:#22a565;--bad:#dc3f3f}
 .w.good,.b.good{background:var(--good);color:#fff}
 .w.bad,.b.bad{background:var(--bad);color:#fff}
+.alc{display:flex;gap:6px}
+.alc select{flex:1}
+.sbtn{flex:none;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.grid{grid-template-columns:repeat(6,1fr) 1.9fr}
+@media(max-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.alcell{grid-column:span 2}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.alcell{grid-column:1/-1}}
+.mhelp input[type=text]{width:100%;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.mhelp [hidden]{display:none}
+.mhelp .acts .pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mhelp .acts .pri.del{background:#c23434;border-color:#c23434;color:#fff}
+.mhelp.resumo{width:min(960px,96vw)}
+.resumo header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.resumo header h2{margin:0;overflow-wrap:anywhere}
+.resumo h3{font-size:1rem;margin:18px 0 4px}
+.resumo .sumtxt{margin:8px 0;color:var(--muted);font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:10px}
+.tile{display:grid;gap:1px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.tile span,.tile small{color:var(--muted);font-size:.8rem}
+.tile b{font-size:1.25rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.chart{margin:0;min-width:0}
+.chart figcaption{font-size:.85rem;font-weight:600;margin-bottom:2px}
+.plot{position:relative}
+.plot svg{display:block;width:100%;touch-action:pan-y}
+.plot text{fill:var(--muted);font-size:11px;font-family:inherit}
+.plot text.end{fill:var(--text);font-weight:700;font-size:12px}
+.grid-l{stroke:var(--line);stroke-width:1;opacity:.6}
+.cross{stroke:var(--muted);stroke-width:1}
+.ln{fill:none;stroke:var(--mark);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pt{fill:var(--mark);stroke:var(--panel);stroke-width:2}
+.tip{display:none;position:absolute;bottom:100%;gap:1px;padding:6px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.78rem;pointer-events:none;white-space:nowrap;z-index:2}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+.tw th,.tw td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tw th{color:var(--muted);font-weight:600}
+.tw td:first-child,.tw td:nth-child(5){white-space:nowrap}
+.tw td:nth-child(3),.tw td:nth-child(8){min-width:150px}
+.more{display:block;margin:12px auto 0;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.w.hit,.b.hit{background:var(--press)}
+.seg{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
+select:disabled{opacity:.5}
+@media(max-width:700px){.seg{flex-basis:100%}}
 .w.nx{box-shadow:inset 0 -10px 0 var(--good)}
 .b.nx{box-shadow:inset 0 -10px 0 var(--good),0 2px 3px #0006}
 .mbtn{flex:none;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:flex;align-items:center;gap:7px;padding:0 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -109,7 +154,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v27/12</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v27/12 d</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -133,8 +178,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
         <div><label for="start">Oitava inicial</label><select id="start"><option value="1">C1</option><option value="2">C2</option><option value="3" selected>C3</option><option value="4">C4</option><option value="5">C5</option></select></div>
         <div><label for="oct">Oitavas da escala</label><select id="oct"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
         <div><label for="vis">Oitavas visíveis</label><select id="vis"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div class="alcell"><label for="aluno">Aluno</label><div class="alc"><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resumo</button></div></div>
       </div>
       <div class="bar">
+        <div class="seg" role="group" aria-label="Modo"><button id="mEst" aria-pressed="true">Estudo</button><button id="mAva" aria-pressed="false">Avaliação</button></div>
         <div class="speed">
           <div class="speed-head"><label for="bpm">Velocidade (4 notas por tempo)</label><span class="bpm"><span id="bpmv">90</span> BPM</span></div>
           <input type="range" id="bpm" min="20" max="240" value="90">
@@ -143,7 +190,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
           <label><input type="checkbox" id="back" checked> Subir e descer</label>
           <label><input type="checkbox" id="loop" checked> Repetir</label>
         </div>
-        <div class="tmr" title="Tempo praticado (só conta enquanto a escala toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+        <div class="tmr" title="Tempo praticado (só conta enquanto a escala ou o click toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
         <button class="go" id="go">Tocar escala</button>
       </div>
     </section>
@@ -151,13 +198,26 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
   </div>
   <div class="kbwrap" id="kbwrap"><div class="kb" id="kb" role="group" aria-label="Teclado"></div></div>
 </main>
+<dialog class="mhelp" id="alunoDlg" aria-labelledby="alTitle">
+  <form id="alForm" method="dialog">
+    <h2 id="alTitle"></h2><p id="alText"></p>
+    <input id="alName" type="text" maxlength="30" autocomplete="off" aria-label="Nome do aluno">
+    <div class="acts"><button type="button" id="alCancel">Cancelar</button><button type="submit" class="pri" id="alOk"></button></div>
+  </form>
+</dialog>
+<dialog class="mhelp resumo" id="resumo" aria-labelledby="sumTitle">
+  <header><h2 id="sumTitle"></h2><button class="sbtn" id="sumClose">Fechar</button></header>
+  <p class="sumtxt" id="sumFail" hidden>O navegador não deixou salvar o histórico. Estes resultados se perdem ao fechar a página.</p>
+  <div id="sumFilter"><label for="sumEx">Evolução no exercício</label><select id="sumEx"></select></div>
+  <div id="sumBody"></div>
+</dialog>
 <dialog class="mhelp" id="midiHelp" aria-labelledby="mhTitle">
   <h2 id="mhTitle"></h2><p id="mhText"></p><code id="mhCode"></code>
   <div class="acts"><button id="mhClose">Fechar</button><button id="mhRetry">Tentar de novo</button></div>
 </dialog>
 
 <script>
-var colorsReady=false;
+var colorsReady=false, evalMode=false; // evalMode: modo Avaliação
 const SCALES=[
  {n:"Maior",i:[0,2,4,5,7,9,11,12],col:"#ff69b4"},
  {n:"Menor natural",i:[0,2,3,5,7,8,10,12],col:"#f28c28"},
@@ -311,7 +371,7 @@ function fingering(pts,hand,chrom,root,hept){
 }
 function drawDots(){
   kb.querySelectorAll(".dot").forEach(d=>d.remove());
-  if(!cur)return;
+  if(!cur||evalMode)return; // na Avaliação, nada mostra as notas da escala
   const mode=$("show").value, w=kb.clientWidth*ww/100;
   const fg=mode.startsWith("fing")?fingering(cur.pts,mode==="fingR"?"R":"L",cur.s.n==="Cromática",cur.root,cur.s.i.length===8):null;
   const d=Math.max(mode==="none"?12:22,Math.min(38,w*(mode==="none"?.5:.62)));
@@ -329,6 +389,7 @@ function drawDots(){
     else if(mode==="both"){const a=document.createElement("span"),b=document.createElement("span");a.textContent=note;b.textContent=iv;e.append(a,b);}
     kb.appendChild(e);
   });
+  if(colorsReady)prMark();
 }
 function mark(m){document.querySelectorAll(".dot.on").forEach(c=>c.classList.remove("on"));const c=document.querySelector('.dot[data-m="'+m+'"]');if(c)c.classList.add("on");}
 let due=0;
@@ -348,9 +409,18 @@ function step(){
   }
   timer=setTimeout(step,wait);
 }
-function start(){ensure();prReset();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prShow();step();}
-function stop(){tmStop();playing=false;clearTimeout(timer);$("go").textContent="Tocar escala";mark(-1);prShow();}
-function refresh(){const was=playing;if(was)clearTimeout(timer);build();scrollToStart(true);if(was){idx=0;due=0;step();}}
+const goTxt=()=>evalMode?"Começar":"Tocar escala";
+function start(){
+  if(evalMode&&!midi.ok){askMidi();return;}
+  ensure();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prReset();
+  if(evalMode)evStart();else step();
+}
+function stop(){tmStop();playing=false;clearTimeout(timer);$("go").textContent=goTxt();mark(-1);
+  if(evalMode)evStop();
+  else{const r=pr.ok||pr.err?{t:alongTxt()+".",c:pr.err?"bad":"good"}:null;prReset();pr.res=r;}
+  prShow();
+}
+function refresh(){const was=playing;if(was)clearTimeout(timer);build();scrollToStart(true);if(was){idx=0;due=0;if(evalMode)evStart();else step();}}
 $("go").onclick=()=>playing?stop():start();
 [scaleEl,keyEl,$("back"),$("oct")].forEach(e=>e.addEventListener("change",refresh));
 $("show").addEventListener("change",drawDots);
@@ -402,70 +472,342 @@ function tmStart(){if(tT0)return;tT0=performance.now();tTick=setInterval(()=>{tm
 function tmStop(){if(!tT0)return;tAcc+=performance.now()-tT0;tT0=0;clearInterval(tTick);tmShow();tmSave();}
 $("tmr").onclick=()=>{tAcc=0;if(tT0)tT0=performance.now();tmShow();tmSave();};
 tmShow();
-/* ---------- Conferência da escala tocada no teclado MIDI ----------
-   A primeira nota pode ser tocada em qualquer oitava: "sh" guarda a distância até a oitava da tela.
-   Com as duas mãos há duas distâncias. Na tela, tudo aparece na oitava escolhida. */
-const pr={idx:0,sh:[],last:new Set(),lastM:null,err:0,miss:false,t0:0,tN:0,res:null};
-const held=new Map(); // nota do teclado -> tecla da tela
-function prReset(){Object.assign(pr,{idx:0,sh:[],lastM:null,err:0,miss:false,res:null});pr.last.clear();prShow();}
+/* ---------- Alunos ----------
+   Cadastro só deste aplicativo, independente do Harmony Academy e do Key Chord Academy:
+   {lista:[{id,nome}],atual:id}. O id vazio é o aluno padrão, que sempre existe. */
+const ALUNOS_KEY="keyScaleAcademy.alunos";
+let alunos=[], aluno="";
+function loadAlunos(){ // devolve o último aluno escolhido
+  let d=null;try{d=JSON.parse(localStorage.getItem(ALUNOS_KEY));}catch(e){}
+  alunos=d&&Array.isArray(d.lista)?d.lista.filter(a=>a&&typeof a.id==="string"&&a.id&&typeof a.nome==="string"):[];
+  return d&&alunos.some(a=>a.id===d.atual)?d.atual:"";
+}
+function saveAlunos(){try{localStorage.setItem(ALUNOS_KEY,JSON.stringify({lista:alunos,atual:aluno}));return true;}catch(e){return false;}}
+const alunoNome=()=>(alunos.find(a=>a.id===aluno)||{nome:""}).nome;
+function renderAlunos(){
+  $("aluno").replaceChildren(new Option("Aluno padrão",""),...alunos.map(a=>new Option(a.nome,a.id)),new Option("Adicionar aluno…","+"));
+  if(aluno)$("aluno").add(new Option("Remover "+alunoNome()+"…","-"));
+  $("aluno").value=aluno;
+}
+function setAluno(id){ // o que estava em andamento fica com o aluno anterior
+  if(playing)stop();
+  prReset();aluno=id;renderAlunos();
+}
+function openAluno(del){
+  const n=$("alName");
+  $("alunoDlg").dataset.del=del?aluno:"";
+  $("alTitle").textContent=del?"Remover "+alunoNome()+"?":"Adicionar aluno";
+  $("alText").textContent=del?"O aluno e o histórico dele serão apagados só do Key Scale Academy, neste aparelho. Os outros aplicativos não mudam. Não dá para desfazer."
+    :"O nome fica salvo só no Key Scale Academy, neste aparelho.";
+  n.hidden=del;n.value="";
+  $("alOk").textContent=del?"Remover":"Adicionar";$("alOk").classList.toggle("del",del);
+  $("alunoDlg").showModal();(del?$("alCancel"):n).focus();
+}
+function addAluno(nome){ // devolve o aviso de erro, se houver
+  nome=nome.trim().replace(/\s+/g," ");
+  if(!nome)return "Digite o nome do aluno.";
+  loadAlunos();
+  if(alunos.some(a=>a.nome.toLowerCase()===nome.toLowerCase()))return "Já existe um aluno chamado "+nome+".";
+  const id="a"+Date.now().toString(36);
+  alunos.push({id,nome});alunos.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  setAluno(id);
+  return saveAlunos()?"":"O navegador não deixou salvar. O aluno vale só até fechar a página.";
+}
+function removeAluno(id){
+  setAluno("");
+  loadAlunos();alunos=alunos.filter(a=>a.id!==id);
+  loadHist();delete hist.alunos[id];saveHist();
+  saveAlunos();renderAlunos();
+}
+
+/* ---------- Histórico: um registro por escala terminada ----------
+   {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo" ou "junto"), s:escala, k:tonalidade, o:oitavas, d:1 se sobe e desce,
+   e:erros, c:notas certas, ms:duração, b:BPM alcançado (null em "junto"), q:BPM escolhido}]}} */
+const HIST_KEY="keyScaleAcademy.historico", HIST_MAX=3000;
+let hist={v:1,alunos:{}}, histFail=false;
+function loadHist(){
+  if(!histFail)try{const d=JSON.parse(localStorage.getItem(HIST_KEY));hist=d&&d.v===1&&d.alunos&&typeof d.alunos==="object"?d:{v:1,alunos:{}};}catch(e){}
+  return Array.isArray(hist.alunos[aluno])?hist.alunos[aluno]:(hist.alunos[aluno]=[]);
+}
+function saveHist(){try{localStorage.setItem(HIST_KEY,JSON.stringify(hist));histFail=false;}catch(e){histFail=true;}}
+const exKey=r=>[r.m,r.s,r.k,r.o,r.d].join("|");
+function exCtx(){return {s:cur.s.n,k:+keyEl.value,o:+$("oct").value,d:$("back").checked?1:0,n:seq.length};}
+function histAdd(m,ctx,r){ // salva e devolve o resultado anterior do mesmo exercício
+  const l=loadHist(), x={t:Date.now(),m,s:ctx.s,k:ctx.k,o:ctx.o,d:ctx.d,...r,q:+bpmEl.value}, key=exKey(x);
+  const prev=l.findLast?l.findLast(a=>exKey(a)===key):l.filter(a=>exKey(a)===key).pop();
+  l.push(x);if(l.length>HIST_MAX)l.splice(0,l.length-HIST_MAX);
+  saveHist();return prev;
+}
+
+/* ---------- Resumo ---------- */
+const MODO={aval:"Avaliação",estudo:"Estudo",junto:"Tocando junto"};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const pl=(n,um,varios)=>n+" "+(n===1?um:varios);
+const pct=r=>Math.round(100*r.c/(r.c+r.e||1));
+function exName(r){
+  const s=SCALES.find(x=>x.n===r.s), off=s&&s.off||0;
+  return names(r.k)[(r.k+off)%12]+" "+r.s+" · "+pl(r.o,"oitava","oitavas")+", "+(r.d?"sobe e desce":"só sobe");
+}
+const fmtS=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
+const fmtD=(t,h)=>new Date(t).toLocaleString("pt-BR",h?{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}:{day:"2-digit",month:"2-digit"});
+function diff(r,p){ // comparação em palavras
+  if(!p)return "primeira vez";
+  if(r.m==="junto"){const d=pct(r)-pct(p);return d?Math.abs(d)+(d>0?" pontos acima":" pontos abaixo"):"mesmo acerto";}
+  const e=r.e-p.e,b=r.b-p.b;
+  return [e?pl(Math.abs(e),"erro","erros")+(e<0?" a menos":" a mais"):"mesmos erros",b?Math.abs(b)+" BPM "+(b>0?"mais rápido":"mais lento"):"mesmo BPM"].join(", ");
+}
+let sumMax=50;
+function renderResumo(keep){
+  const l=loadHist(), box=$("sumBody"), sel=$("sumEx"), old=sel.value;
+  $("sumTitle").textContent="Resumo de "+(alunoNome()||"Aluno padrão");
+  $("sumFail").hidden=!histFail;
+  $("sumFilter").hidden=!l.length;
+  box.replaceChildren();
+  if(!l.length){box.append(el("p","sumtxt","Ainda não há exercícios salvos. Conecte o teclado MIDI e toque uma escala até o fim: o resultado aparece aqui."));return;}
+  const g=new Map(); // exercício -> resultados, com o mais recente primeiro na lista
+  l.forEach(r=>{const k=exKey(r),a=g.get(k)||[];g.delete(k);a.push(r);g.set(k,a);});
+  sel.replaceChildren(...[...g].reverse().map(([k,a])=>new Option(MODO[a[0].m]+": "+exName(a[0])+" ("+a.length+")",k)));
+  if(keep&&g.has(old))sel.value=old;
+  const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto";
+  const tiles=el("div","tiles"), tile=(t,v,n)=>{const e=el("div","tile");e.append(el("span","",t),el("b","",v),el("small","",n));tiles.append(e);};
+  const val=r=>j?pct(r)+"% certas":r.b+" BPM", sub=r=>(r.e?pl(r.e,"erro","erros"):"sem erros")+" · "+fmtD(r.t);
+  tile("Primeiro",val(a[0]),sub(a[0]));
+  if(p)tile("Anterior",val(p),sub(p));
+  tile("Último",val(u),sub(u));
+  const clean=a.filter(r=>!r.e);
+  if(!j)tile("Mais rápido sem erros",clean.length?Math.max(...clean.map(r=>r.b))+" BPM":"—",clean.length?pl(clean.length,"vez","vezes")+" sem erros em "+a.length:"ainda não houve");
+  box.append(tiles);
+  if(p)box.append(el("p","sumtxt","Do anterior para o último: "+diff(u,p)+". Desde o primeiro: "+diff(u,a[0])+"."));
+  if(a.length>1){
+    const last=a.slice(-40), w=el("div","charts");
+    if(j)w.append(chart(last,"Notas certas (%)",pct,100));
+    else w.append(chart(last,"Velocidade alcançada (BPM)",r=>r.b),chart(last,"Erros por escala",r=>r.e));
+    box.append(w);
+    if(a.length>40)box.append(el("p","sumtxt","Os gráficos mostram as últimas 40 vezes."));
+  }else box.append(el("p","sumtxt","O gráfico de evolução aparece a partir da segunda vez neste exercício."));
+  const days=new Set(l.map(r=>new Date(r.t).toDateString())).size;
+  box.append(el("h3","","Todos os exercícios"),el("p","sumtxt",pl(l.length,"exercício","exercícios")+" em "+pl(days,"dia","dias")+"."));
+  const tw=el("div","tw"), tb=el("table"), hr=el("tr"), prev=new Map(), rows=[];
+  ["Data","Modo","Escala","Erros","Tempo","BPM","BPM escolhido","Comparado ao anterior"].forEach(t=>{const h=el("th","",t);h.scope="col";hr.append(h);});
+  l.forEach(r=>{const k=exKey(r);rows.push([r,prev.get(k)]);prev.set(k,r);});
+  const tbd=el("tbody"), th=el("thead");th.append(hr);
+  rows.reverse().slice(0,sumMax).forEach(([r,p])=>{
+    const tr=el("tr");
+    [fmtD(r.t,1),MODO[r.m],exName(r),r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
+    tbd.append(tr);
+  });
+  tb.append(th,tbd);tw.append(tb);box.append(tw);
+  if(l.length>sumMax){const b=el("button","more","Mostrar mais");b.onclick=()=>{sumMax+=100;renderResumo(true);};box.append(b);}
+}
+function chart(a,title,f,top){ // linha de um exercício, uma marca por vez que ele foi tocado
+  const W=400,H=170,L=34,R=40,T=12,B=24, NS="http://www.w3.org/2000/svg", v=a.map(f);
+  const max=top||Math.max(1,...v), st=[1,2,5,10,20,25,50,100,200,500].find(s=>max/s<=4)||1000, ym=top||Math.ceil(max/st)*st;
+  const x=i=>L+(W-L-R)*i/(a.length-1), y=n=>T+(H-T-B)*(1-n/ym);
+  const s=(t,o,txt)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  const fig=el("figure","chart"), svg=s("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":title+": de "+v[0]+" para "+v[v.length-1]+", em "+a.length+" vezes"}), tip=el("div","tip");
+  for(let n=0;n<=ym;n+=st)svg.append(s("line",{x1:L,x2:W-R,y1:y(n),y2:y(n),class:"grid-l"}),s("text",{x:L-6,y:y(n)+4,"text-anchor":"end"},n));
+  svg.append(s("text",{x:L,y:H-6},fmtD(a[0].t)),s("text",{x:W-R,y:H-6,"text-anchor":"end"},fmtD(a[a.length-1].t)));
+  const cross=s("line",{y1:T,y2:H-B,class:"cross",visibility:"hidden"});
+  svg.append(cross,s("polyline",{points:v.map((n,i)=>x(i)+","+y(n)).join(" "),class:"ln"}));
+  const rest=i=>a.length>20&&i<a.length-1?0:1; // com muitos pontos, só o último aparece
+  const dots=v.map((n,i)=>{const c=s("circle",{cx:x(i),cy:y(n),r:4,class:"pt"});c.style.opacity=rest(i);svg.append(c);return c;});
+  svg.append(s("text",{x:x(v.length-1)+9,y:y(v[v.length-1])+4,class:"end"},v[v.length-1]));
+  const show=e=>{
+    const r=svg.getBoundingClientRect(), i=Math.max(0,Math.min(a.length-1,Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(a.length-1)))), q=a[i];
+    cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
+    dots.forEach((d,k)=>{d.setAttribute("r",k===i?6:4);d.style.opacity=k===i?1:rest(k);});
+    tip.replaceChildren(el("b","",q.b===null?pct(q)+"% certas":q.b+" BPM, "+errTxt(q.e)),el("span","",fmtD(q.t,1)+" · escolhido: "+q.q+" BPM"));
+    tip.style.display="grid";
+    const px=x(i)/W*r.width;tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,px-tip.offsetWidth/2))+"px";
+  };
+  const hide=()=>{cross.setAttribute("visibility","hidden");tip.style.display="none";dots.forEach((d,k)=>{d.setAttribute("r",4);d.style.opacity=rest(k);});};
+  svg.addEventListener("pointermove",show);svg.addEventListener("pointerdown",show);svg.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hide();});
+  const plot=el("div","plot");plot.append(svg,tip);
+  fig.append(el("figcaption","",title),plot);return fig;
+}
+$("sumBtn").onclick=()=>{if(playing)stop();sumMax=50;renderResumo(false);$("resumo").showModal();$("resumo").scrollTop=0;};
+$("sumClose").onclick=()=>$("resumo").close();
+$("sumEx").addEventListener("change",()=>renderResumo(true));
+$("aluno").addEventListener("change",()=>{
+  const v=$("aluno").value;
+  if(v==="+"||v==="-"){$("aluno").value=aluno;openAluno(v==="-");return;}
+  loadAlunos();setAluno(v);saveAlunos();
+});
+$("alCancel").onclick=()=>$("alunoDlg").close();
+$("alForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const del=$("alunoDlg").dataset.del, err=del?removeAluno(del):addAluno($("alName").value);
+  if(err){$("alText").textContent=err;$("alName").focus();return;}
+  $("alunoDlg").close();
+});
+window.addEventListener("storage",e=>{ // mudança feita em outra aba
+  if(e.key===ALUNOS_KEY){loadAlunos();if(aluno&&!alunos.some(a=>a.id===aluno))setAluno("");else renderAlunos();}
+  if(e.key===HIST_KEY&&$("resumo").open)renderResumo(true);
+});
+aluno=loadAlunos();renderAlunos();
+
+/* ---------- Conferência do que é tocado no teclado MIDI ----------
+   A tecla pressionada acende no lugar dela. A escala pode ser tocada em qualquer oitava:
+   "sh" guarda a distância até a oitava escolhida (duas distâncias quando tocam as duas mãos). */
+const pr={idx:0,sh:[],last:new Set(),lastM:null,err:0,miss:false,t0:0,tN:0,res:null,ok:0,laps:[],run:null,tRun:0,ctx:null};
+const held=new Map(); // nota -> hora em que foi pressionada
+function prReset(){
+  if(pr.ctx&&pr.ok+pr.err>=pr.ctx.n&&pr.ok)histAdd("junto",pr.ctx,{e:pr.err,c:pr.ok,ms:Math.round(pr.tN-pr.t0),b:null}); // tocou junto pelo menos uma escala inteira
+  Object.assign(pr,{idx:0,sh:[],lastM:null,err:0,miss:false,res:null,ok:0,laps:[],run:null,ctx:exCtx()});pr.last.clear();prShow();
+}
 function prSay(t,c){const e=$("mmsg");e.hidden=!t;e.textContent=t;e.className="mmsg"+(c?" "+c:"");}
 function errTxt(n){return n?n+(n===1?" erro":" erros"):"sem erros";}
-function prShow(){
+function prMark(){ // Estudo, sem a escala tocando: a bolinha em destaque é a próxima nota
   kb.querySelectorAll(".nx").forEach(k=>k.classList.remove("nx"));
+  if(playing&&!evalMode)return; // com a escala tocando, quem marca é step()
+  if(evalMode||!midi.ok){mark(-1);return;}
+  const m=seq[pr.idx];mark(m);
+  if(!kb.querySelector(".dot.on"))keys[m].classList.add("nx"); // descida da menor melódica: nota sem bolinha
+}
+function prShow(){
+  prMark();
+  if(evalMode){evShow();return;}
   if(!midi.ok){prSay("");return;}
-  if(playing){prSay("Pare a escala para o aplicativo conferir o que você toca.");return;}
+  if(playing){prSay(pr.ok||pr.err?alongTxt():"Toque junto com a escala, na oitava que quiser.",pr.miss?"bad":pr.ok?"good":"");return;}
   const m=seq[pr.idx], nome=cur.nm[m%12];
-  keys[m].classList.add("nx");
-  if(pr.idx)follow(m);
   if(pr.res)prSay(pr.res.t,pr.res.c);
   else if(!pr.idx)prSay("Toque a escala no teclado, começando em "+nome+", na oitava que quiser.");
   else prSay("Próxima: "+nome+" · "+pr.idx+" de "+seq.length+(pr.err?" · "+errTxt(pr.err):""),"good");
 }
-function follow(m){ // mantém visível a próxima tecla
-  const w=$("kbwrap"), x=cx[m]/100*kb.clientWidth, mg=ww/100*kb.clientWidth;
+function follow(note,now){ // mantém visível a mão que começou a tocar
+  if(pr.run!==null&&now-pr.tRun<2000&&Math.abs(note-pr.run)>5)return;
+  pr.run=note;pr.tRun=now;
+  if(cx[note]===undefined)return;
+  const w=$("kbwrap"), x=cx[note]/100*kb.clientWidth, mg=ww/100*kb.clientWidth*.2;
   if(x<w.scrollLeft+mg||x>w.scrollLeft+w.clientWidth-mg)w.scrollTo({left:x-w.clientWidth/2,behavior:"smooth"});
 }
-function paint(note,m,ok){
-  const k=keys[m];held.set(note,{m,t:performance.now()});
-  if(k){k.classList.remove("good","bad");k.classList.add(ok?"good":"bad");}
+function paint(note,c){ // c: "good", "bad" ou "hit" (só mostra, sem conferir)
+  const k=keys[note];held.set(note,performance.now());
+  if(k){k.classList.remove("good","bad","hit");k.classList.add(c);}
 }
 function release(note){
-  const h=held.get(note);if(!h)return;held.delete(note);
-  setTimeout(()=>{if(![...held.values()].some(x=>x.m===h.m)&&keys[h.m])keys[h.m].classList.remove("good","bad");},Math.max(0,150-(performance.now()-h.t)));
+  const t=held.get(note);if(t===undefined)return;held.delete(note);
+  setTimeout(()=>{if(!held.has(note)&&keys[note])keys[note].classList.remove("good","bad","hit");},Math.max(0,150-(performance.now()-t)));
 }
 function releaseAll(){[...held.keys()].forEach(release);}
-function prBegin(note,now){pr.idx=0;pr.sh=[note-seq[0]];pr.err=0;pr.t0=now;}
-function prOk(note,now){
-  const m=seq[pr.idx];
-  paint(note,m,true);pr.last=new Set([note]);pr.lastM=m;pr.idx++;pr.miss=false;pr.res=null;
-  if(pr.idx===seq.length){
-    const s=(now-pr.t0)/1000, bpm=Math.round((seq.length-1)/4/s*60);
-    pr.res={c:pr.err?"bad":"good",t:"Escala completa, "+(pr.err?"com ":"")+errTxt(pr.err)+". Tempo: "+s.toFixed(1).replace(".",",")+" s ("+bpm+" BPM)."};
-    pr.idx=0;pr.err=0;pr.t0=now;
-  }
+function prNote(note,now){
+  follow(note,now);
+  if(evalMode&&!evOpen()){paint(note,"hit");return;}
+  if(playing&&!evalMode)along(note,now);else inOrder(note,now);
+}
+
+/* Estudo com a escala tocando: vale a nota que está soando (ou a vizinha, para quem adianta ou atrasa um pouco)
+   e também a sequência de quem toca, para um atraso maior não virar erro. */
+function alongTxt(){return "Tocando junto: "+pr.ok+(pr.ok===1?" certa":" certas")+" · "+errTxt(pr.err);}
+function along(note,t){
+  if(!pr.ok&&!pr.err)pr.t0=t;
+  pr.tN=t;
+  const L=seq.length-($("loop").checked&&$("back").checked?1:0), at=i=>seq[(i%L+L)%L], hit=i=>(note-at(i))%12===0;
+  if(pr.lastM!==null&&(note-pr.lastM)%12===0&&!pr.last.has(note)){pr.last.add(note);paint(note,"good");return;} // a outra mão
+  const now=idx-1, i=[now,now+1,now-1].find(hit), order=pr.lastM!==null&&hit(pr.idx);
+  if(order||i!==undefined){
+    const p=order?pr.idx:i;
+    pr.idx=((p+1)%L+L)%L;pr.lastM=at(p);pr.last=new Set([note]);pr.ok++;pr.miss=false;paint(note,"good");
+  }else{pr.err++;pr.miss=true;paint(note,"bad");}
   prShow();
 }
-function prNote(note,now){
-  const root=seq[0], isRoot=(note-root)%12===0, gap=now-pr.tN;pr.tN=now;
+
+/* Nota a nota, na ordem: Estudo sem a escala tocando, e Avaliação. */
+function prBegin(note,now){pr.idx=0;pr.sh=[note-seq[0]];pr.t0=now;if(!evalMode)pr.err=0;} // na Avaliação, recomeçar não apaga os erros
+function prOk(note,now,c="good"){
+  paint(note,c);pr.last=new Set([note]);pr.lastM=seq[pr.idx];pr.idx++;pr.miss=false;pr.res=null;
+  if(pr.idx===seq.length)prDone(now);
+  prShow();
+}
+function prDone(now){
+  const s=(now-pr.t0)/1000, bpm=Math.round((seq.length-1)/4/s*60), err=pr.err;
+  pr.idx=0;pr.err=0;pr.t0=now;
+  const p=histAdd(evalMode?"aval":"estudo",pr.ctx,{e:err,c:seq.length-(evalMode?Math.min(err,seq.length):0),ms:Math.round(s*1000),b:bpm});
+  const antes=p?" Antes: "+errTxt(p.e)+", "+p.b+" BPM.":"";
+  if(evalMode){pr.antes=antes;pr.laps.push({err,bpm});if(!$("loop").checked)stop();return;}
+  pr.res={c:err?"bad":"good",t:"Escala completa, "+(err?"com ":"")+errTxt(err)+". Tempo: "+s.toFixed(1).replace(".",",")+" s ("+bpm+" BPM)."+antes};
+}
+function inOrder(note,now){
+  const root=seq[0], isRoot=(note-root)%12===0, gap=now-pr.tN, is=m=>pr.sh.some(s=>note-s===m);pr.tN=now;
   // a outra mão chegando na mesma nota da escala
-  if(pr.lastM!==null&&!pr.last.has(note)&&pr.sh.some(s=>note-s===pr.lastM)){pr.last.add(note);paint(note,pr.lastM,true);return;}
+  if(pr.lastM!==null&&!pr.last.has(note)&&is(pr.lastM)){pr.last.add(note);paint(note,"good");return;}
   if(!pr.idx){
     if(isRoot){prBegin(note,now);prOk(note,now);return;}
     // "Repetir" com "Subir e descer": a última nota já vale como a primeira da volta seguinte
-    if(pr.res&&$("loop").checked&&seq[seq.length-1]===root&&pr.sh.some(s=>note-s===seq[1])){pr.idx=1;prOk(note,now);return;}
-    paint(note,note-12*Math.round((note-root)/12),false);
-    pr.res={c:"bad",t:"Você tocou "+cur.nm[note%12]+". Comece em "+cur.nm[root%12]+"."};prShow();return;
+    if(pr.lastM===root&&$("loop").checked&&seq[seq.length-1]===root&&is(seq[1])){pr.idx=1;prOk(note,now);return;}
+    paint(note,"bad");
+    if(evalMode){pr.err++;pr.miss=true;}
+    else pr.res={c:"bad",t:"Você tocou "+cur.nm[note%12]+". Comece em "+cur.nm[root%12]+"."};
+    prShow();return;
   }
   const exp=seq[pr.idx];
-  if(pr.sh.some(s=>note-s===exp)){prOk(note,now);return;}
-  if(isRoot&&pr.idx===1&&pr.sh.length===1&&note-pr.sh[0]!==root){pr.sh.push(note-root);pr.last.add(note);paint(note,root,true);return;} // segunda mão
+  if(is(exp)){prOk(note,now);return;}
+  if(isRoot&&pr.idx===1&&pr.sh.length===1&&note-pr.sh[0]!==root){pr.sh.push(note-root);pr.last.add(note);paint(note,"good");return;} // segunda mão
+  if(evalMode&&pr.idx+1<seq.length&&is(seq[pr.idx+1])){ // seguiu em frente: um erro só, sem travar na nota que faltou
+    const jaContou=pr.miss;
+    pr.idx++;if(!jaContou)pr.err++;
+    prOk(note,now,jaContou?"good":"bad");return;
+  }
   // depois de um erro ou de uma pausa, tocar a primeira nota recomeça a escala
-  if(isRoot&&(pr.miss||gap>3000)&&(pr.sh.some(s=>note-s===root)||!pr.sh.some(s=>seq.includes(note-s)))){prBegin(note,now);prOk(note,now);return;}
-  const s=pr.sh.reduce((a,b)=>Math.abs(note-b-exp)<Math.abs(note-a-exp)?b:a);
-  pr.err++;pr.miss=true;paint(note,note-s,false);prShow();
-  const same=(note-exp)%12===0;
-  prSay(same?"A nota é "+cur.nm[exp%12]+", mas em outra oitava.":"Você tocou "+cur.nm[note%12]+". A próxima é "+cur.nm[exp%12]+".","bad");
+  if(isRoot&&(pr.miss||gap>3000)&&(is(root)||!pr.sh.some(s=>seq.includes(note-s)))){prBegin(note,now);prOk(note,now);return;}
+  pr.err++;pr.miss=true;paint(note,"bad");prShow();
+  if(evalMode)return;
+  prSay((note-exp)%12===0?"A nota é "+cur.nm[exp%12]+", mas em outra oitava.":"Você tocou "+cur.nm[note%12]+". A próxima é "+cur.nm[exp%12]+".","bad");
 }
+
+/* ---------- Avaliação: click no lugar do som, sem nada que mostre a próxima nota ---------- */
+const ENTRADA=4;
+const ev={n:0,next:0,start:0,timer:null,shown:0,q:[]};
+function evStart(){
+  Object.assign(ev,{n:0,next:ac.currentTime+.15,shown:0,q:[]});
+  clearInterval(ev.timer);ev.timer=setInterval(evTick,25);evTick();
+}
+function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes da hora
+  const beat=60/+bpmEl.value;
+  if(ev.next<ac.currentTime-.5)ev.next=ac.currentTime+.05; // a página ficou parada: não despeja os clicks atrasados
+  while(ev.next<ac.currentTime+.12){
+    click(ev.next,ev.n%4===0);ev.q.push(ev.next);ev.n++;ev.next+=beat;
+  }
+  if(ev.n<=ENTRADA)ev.start=ev.next+(ENTRADA-ev.n)*beat;
+  while(ev.q.length&&ev.q[0]<=ac.currentTime){ev.q.shift();ev.shown++;if(ev.shown<=ENTRADA+1)prShow();}
+}
+function click(t,strong){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=strong?1600:1100;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(strong?.5:.35,t+.002);g.gain.exponentialRampToValueAtTime(.0005,t+.05);
+  o.connect(g).connect(master);o.start(t);o.stop(t+.06);
+}
+function evOpen(){return playing&&ac.currentTime>=ev.start-.25;} // aceita a primeira nota um pouco adiantada
+function evShow(){
+  if(!midi.ok){prSay("Conecte o teclado MIDI para usar a Avaliação.");return;}
+  if(!playing){
+    if(pr.res)prSay(pr.res.t,pr.res.c);
+    else prSay("Clique em Começar. Depois de "+ENTRADA+" clicks, toque a escala, na oitava que quiser.");
+    return;
+  }
+  if(!pr.idx&&!pr.err&&!pr.laps.length){prSay(ev.shown<=ENTRADA?"Entrada: "+Math.max(1,ev.shown)+" de "+ENTRADA:"Toque a escala.");return;}
+  const l=pr.laps.length;
+  prSay(($("loop").checked?"Volta "+(l+1)+": ":"")+pr.idx+" de "+seq.length+(pr.err?" · "+errTxt(pr.err):"")
+    +(l?" | Volta "+l+": "+errTxt(pr.laps[l-1].err)+", "+pr.laps[l-1].bpm+" BPM":""),pr.miss?"bad":"good");
+}
+function evStop(){
+  clearInterval(ev.timer);
+  if(master){const old=master;old.gain.cancelScheduledValues(0);old.gain.value=0;master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);setTimeout(()=>old.disconnect(),300);} // corta clicks já agendados
+  const l=pr.laps.length, err=pr.laps.reduce((a,x)=>a+x.err,pr.err), bpm=l?Math.round(pr.laps.reduce((a,x)=>a+x.bpm,0)/l):0;
+  pr.res=l?{c:err?"bad":"good",t:(l>1?l+" voltas completas, ":"Escala completa, ")+(err?"com ":"")+errTxt(err)+". Velocidade: "+bpm+" BPM (escolhida: "+bpmEl.value+" BPM)."+(l===1?pr.antes:"")}
+    :pr.idx||pr.err?{c:"bad",t:"Parou antes do fim da escala, "+(err?"com ":"")+errTxt(err)+"."}:null;
+  Object.assign(pr,{idx:0,err:0,miss:false,lastM:null,sh:[],laps:[]});
+}
+function setMode(v){
+  if(playing)stop();
+  evalMode=v;
+  $("mEst").setAttribute("aria-pressed",String(!v));$("mAva").setAttribute("aria-pressed",String(v));
+  $("go").textContent=goTxt();$("show").disabled=v;
+  try{localStorage.setItem("ksa-mode",v?"aval":"est");}catch(e){}
+  drawDots();prReset();
+}
+$("mEst").onclick=()=>setMode(false);
+$("mAva").onclick=()=>setMode(true);
 
 /* ---------- Conexão MIDI (a mesma do Harmony Academy) ---------- */
 const midi={ok:false,access:null,names:[],status:"off",err:"",seen:new Map(),diag:null};
@@ -503,7 +845,7 @@ function onMidi(e){
   if(!on)return;
   const now=performance.now(),dup=now-(midi.seen.get(d[1])||-1e9)<30; // mesma nota em dobro (duas portas ou canais)
   midi.seen.set(d[1],now);
-  if(dup||playing)return;
+  if(dup)return;
   prNote(d[1],now);
 }
 function midiDiag(){
@@ -521,6 +863,7 @@ function bindMidi(){
   midi.names=ins.map(i=>i.name||"MIDI");midi.ok=ins.length>0;midi.status=midi.ok?"ok":"nodev";
   midiUI();
   if(was!==midi.ok){
+    if(!midi.ok&&evalMode&&playing)stop();
     releaseAll();prReset();
     if(was)prSay("Teclado desconectado. Confira o cabo: ele volta sozinho quando for religado.","bad");
   }
@@ -570,6 +913,8 @@ $("midiBtn").onclick=()=>{if(midi.ok){midiDiag();$("midiHelp").showModal();}else
 $("mhRetry").onclick=askMidi;
 $("mhClose").onclick=()=>$("midiHelp").close();
 midiUI();
+let m0=null;try{m0=localStorage.getItem("ksa-mode");}catch(e){}
+if(m0==="aval")setMode(true);
 // permissão já dada antes: reconecta sozinho
 if(navigator.permissions&&navigator.requestMIDIAccess)navigator.permissions.query({name:"midi"}).then(r=>{if(r.state==="granted"&&!asking&&!midi.ok)connectMidi();}).catch(()=>{});
 </script>
