@@ -181,7 +181,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v28/12 b</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v28/12 c</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -219,7 +219,7 @@ select:disabled{opacity:.5}
         </div>
         <div class="tmr" title="Tempo praticado (só conta enquanto a escala ou o click toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
         <div class="rec"><button id="recBtn"><i aria-hidden="true"></i><span id="recTxt">Gravar</span></button><button id="recsBtn">Gravações</button></div>
-        <button class="go" id="go">Tocar escala</button>
+        <button class="go" id="go">Iniciar</button>
       </div>
     </section>
     <p class="mmsg" id="mmsg" hidden></p>
@@ -454,7 +454,7 @@ function step(){
   }
   timer=setTimeout(step,wait);
 }
-const goTxt=()=>evalMode?"Começar":"Tocar escala";
+const goTxt=()=>"Iniciar";
 function start(){
   if(evalMode&&!midi.ok){askMidi();return;}
   ensure();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prReset();scrollToStart(true);
@@ -1077,7 +1077,7 @@ function evShow(){
   if(!midi.ok){prSay("Conecte o teclado MIDI para usar a Avaliação.");return;}
   if(!playing){
     if(pr.res)prSay(pr.res.t,pr.res.c);
-    else prSay("Clique em Começar. Depois de "+ENTRADA+" clicks, toque a escala, na oitava que quiser.");
+    else prSay("Clique em Iniciar. Depois de "+ENTRADA+" clicks, toque a escala, na oitava que quiser.");
     return;
   }
   if(!pr.idx&&!pr.err&&!pr.laps.length){prSay(ev.shown<=ENTRADA?"Entrada: "+Math.max(1,ev.shown)+" de "+ENTRADA:"Toque a escala.");return;}
