@@ -45,8 +45,8 @@ label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;white-
 select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
 .bar{display:flex;align-items:center;gap:8px 14px;margin-top:8px;flex-wrap:wrap}
 .campo{flex:none;width:122px}
-.campo:has(#dir){width:140px}
-.campo #dir{height:38px}
+.campo:has(#dir),.campo:has(#modo){width:140px}
+.campo #dir,.campo #modo{height:38px}
 .bar .go{margin-left:auto}
 .num{display:flex}
 .num input,.num button{height:38px;margin:0;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
@@ -127,12 +127,7 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .more{display:block;margin:12px auto 0;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:1239px){.tmr>span{display:none}}
 .w.hit,.b.hit{background:var(--press)}
-.seg{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;padding:9px 12px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.seg button:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 select:disabled{opacity:.5}
-@media(max-width:700px){.seg{flex-basis:100%}}
 .w.nx{box-shadow:inset 0 -10px 0 var(--good)}
 .b.nx{box-shadow:inset 0 -10px 0 var(--good),0 2px 3px #0006}
 .mbtn{flex:none;height:40px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:flex;align-items:center;gap:7px;padding:0 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -217,8 +212,8 @@ select:disabled{opacity:.5}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
-@media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.campo:has(#dir){width:122px}.num button{width:33px}.seg button{padding-left:10px;padding-right:10px}}
-@media (max-width:700px){.bar .seg{flex:1 1 200px}.bar .tmr{order:-1}.bar .seg{order:-2}.bar .gv-par{order:1}.bar .go{order:2}.bar{gap:8px}}
+@media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.campo:has(#dir),.campo:has(#modo){width:122px}.num button{width:33px}}
+@media (max-width:700px){.bar .tmr{order:-1}.bar .campo:has(#modo){order:-2}.bar .gv-par{order:1}.bar .go{order:2}.bar{gap:8px}}
 @media (max-width:1239px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 10px}.bar .lt-par .lt-op{padding:0 8px;gap:5px}.bar .lt-par .lt-btn{padding:0 9px}}
 @media (max-width:700px){main:has(#ltBox:not([hidden])){overflow-y:auto}}
 </style>
@@ -227,7 +222,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12 b</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12 c</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -254,7 +249,7 @@ select:disabled{opacity:.5}
         <div class="alcell"><label for="aluno">Aluno</label><div class="alc"><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resumo</button></div></div>
       </div>
       <div class="bar">
-        <div class="seg" role="group" aria-label="Modo"><button id="mEst" aria-pressed="true">Estudo</button><button id="mAva" aria-pressed="false">Avaliação</button></div>
+        <div class="campo"><label for="modo">Modo</label><select id="modo" autocomplete="off"><option value="estudo" selected>Estudo</option><option value="aval">Avaliação</option></select></div>
         <div class="campo"><label for="dir">Sentido</label><select id="dir" autocomplete="off"><option value="asc">Ascendente</option><option value="desc">Descendente</option><option value="ambos" selected>Ambos</option></select></div>
         <div class="campo" title="4 notas por tempo, de 20 a 240 BPM"><label for="bpm">Velocidade (BPM)</label><div class="num"><button type="button" id="bpmMenos" aria-label="Diminuir 5 BPM">−</button><input type="number" id="bpm" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="20" max="240" step="1" value="90"><button type="button" id="bpmMais" aria-label="Aumentar 5 BPM">+</button></div></div>
         <div class="opts">
@@ -1509,13 +1504,12 @@ function evStop(){
 function setMode(v){
   if(playing)stop();
   evalMode=v;
-  $("mEst").setAttribute("aria-pressed",String(!v));$("mAva").setAttribute("aria-pressed",String(v));
+  $("modo").value=v?"aval":"estudo";
   $("go").textContent=goTxt();$("show").disabled=v;
   try{localStorage.setItem("ksa-mode",v?"aval":"est");}catch(e){}
   drawDots();prReset();
 }
-$("mEst").onclick=()=>setMode(false);
-$("mAva").onclick=()=>setMode(true);
+$("modo").onchange=e=>setMode(e.target.value==="aval");
 
 /* ---------- Conexão MIDI (a mesma do Harmony Academy) ---------- */
 const midi={ok:false,access:null,names:[],status:"off",err:"",seen:new Map(),diag:null};
