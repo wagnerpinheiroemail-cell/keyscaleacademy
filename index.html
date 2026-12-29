@@ -44,10 +44,13 @@ h1{font-size:clamp(1.15rem,4vw,1.6rem);font-weight:800;margin:0;letter-spacing:-
 label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
 .bar{display:flex;align-items:center;gap:8px 14px;margin-top:8px;flex-wrap:wrap}
-.campo{flex:1 1 118px;min-width:0;max-width:220px}
+.campo{flex:none;width:122px}
+.campo:has(#dir){width:140px}
+.campo #dir{height:38px}
+.bar .go{margin-left:auto}
 .num{display:flex}
 .num input,.num button{height:38px;margin:0;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-.num input{flex:1;width:56px;min-width:48px;border-width:1px 0;border-radius:0;padding:0 2px;text-align:center;font-size:1.05rem;font-weight:800;-moz-appearance:textfield;appearance:textfield}
+.num input{flex:1;width:46px;min-width:0;border-width:1px 0;border-radius:0;padding:0 2px;text-align:center;font-size:1.05rem;font-weight:800;-moz-appearance:textfield;appearance:textfield}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .num button{flex:none;width:36px;padding:0;font-size:1.15rem;font-weight:700;cursor:pointer}
 .num button:first-child{border-radius:8px 0 0 8px}
@@ -61,7 +64,7 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .tmr .ib{width:32px;height:32px}
 .tmr .ib svg{width:16px;height:16px}
 .go{flex:0 0 auto;min-width:150px;padding:11px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
-@media(max-width:700px){.campo{max-width:none}.go{flex:1}}
+@media(max-width:700px){.go{flex:1}}
 .go:focus-visible,.ib:focus-visible,select:focus-visible,input:focus-visible,.k:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .kbwrap{flex:1 1 0;min-height:calc(100px + var(--d,26px)*1.6 + 16px);display:flex;overflow-x:auto;overflow-y:hidden;padding-top:calc(var(--d,26px)*1.6 + 16px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .kbwrap::-webkit-scrollbar{display:none}
@@ -221,7 +224,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v28/12 h</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
