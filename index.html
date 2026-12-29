@@ -196,11 +196,12 @@ select:disabled{opacity:.5}
 @media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
 /* ===== fim do bloco Gravações ===== */
 /* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
-.lt-btn{flex:none!important;display:inline-flex;align-items:center;justify-content:center;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
-.lt-btn[hidden]{display:none}
-.lt-op{cursor:pointer;white-space:nowrap}
-.lt-op input{width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
-.lt-btn[aria-pressed="true"]{border-color:var(--gv-pri);box-shadow:inset 0 0 0 2px var(--gv-pri)}
+.lt-par{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font-size:15px;font-weight:600;line-height:1;white-space:nowrap}
+.lt-par .lt-op{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:0 11px;color:inherit;font:inherit;cursor:pointer}
+.lt-par .lt-op input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
+.lt-par .lt-btn{flex:none;height:auto;min-width:0;margin:0;padding:0 12px;border:0;border-left:1px solid var(--gv-line);border-radius:0 9px 9px 0;background:none;color:inherit;font:inherit;cursor:pointer}
+.lt-par .lt-btn:disabled{color:var(--gv-mute);opacity:.6;cursor:default}
+.lt-par .lt-btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gv-pri)}
 .lt-box{flex:none;width:100%;max-width:1600px;margin:0 auto;padding:6px 10px 8px;border:1px solid var(--gv-line);border-radius:12px;background:var(--gv-card);color:var(--gv-ink);font-size:13px;line-height:1.35;text-align:left}
 .lt-box[hidden],.lt-box [hidden]{display:none!important}
 .lt-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:5px}
@@ -209,14 +210,16 @@ select:disabled{opacity:.5}
 .lt-acts{display:flex;gap:5px;margin-left:auto}
 .lt-acts button{min-width:36px;height:34px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .lt-acts button[aria-pressed="true"]{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
-.lt-btn:focus-visible,.lt-box :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+.lt-par :focus-visible,.lt-box :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .lt-rol{position:relative;height:clamp(118px,21vh,176px);overflow-x:auto;overflow-y:hidden;border-radius:8px;background:var(--gv-bg);overscroll-behavior-x:contain;scrollbar-width:thin}
 .lt-in{height:100%}
 .lt-rol canvas{position:sticky;left:0;display:block}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
-@media (max-width:480px){.lt-btn{padding:0 10px;font-size:14px}.lt-res{flex-basis:100%;order:3}}
+@media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
-@media (min-width:701px){.opts{flex-direction:column;gap:3px}.go{min-width:104px}}
+@media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.campo:has(#dir){width:122px}.num button{width:33px}.seg button{padding-left:10px;padding-right:10px}}
+@media (max-width:700px){.bar .seg{flex:1 1 200px}.bar .tmr{order:-1}.bar .seg{order:-2}.bar .gv-par{order:1}.bar .go{order:2}.bar{gap:8px}}
+@media (max-width:1239px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 10px}.bar .lt-par .lt-op{padding:0 8px;gap:5px}.bar .lt-par .lt-btn{padding:0 9px}}
 @media (max-width:700px){main:has(#ltBox:not([hidden])){overflow-y:auto}}
 </style>
 </head>
@@ -224,7 +227,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12 b</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -1091,16 +1094,16 @@ const GV=criaGravacoes({
    Dois tipos de exercício:
    'pulso'  há um tempo marcado (Siga-me, escala tocando, click): cada nota é comparada com o marcador dela (no tempo, adiantada, atrasada);
    'janela' o marcador é o momento em que o acorde ou a pergunta aparece: cada nota mostra quanto tempo depois dele chegou.
-   O que muda de um aplicativo para outro vem em "o": chave (localStorage); opcao(caixa): coloca a caixa nas configurações; antesDe: o botão fica à esquerda deste elemento;
+   O que muda de um aplicativo para outro vem em "o": chave (localStorage); antesDe: a caixa e o botão, juntos e sempre visíveis, ficam à esquerda deste elemento;
    poe(painel): coloca o painel na página; nome(nota): nome da nota; mudou(): o painel abriu ou fechou.
    Os horários recebidos são os de performance.now(). Por dentro, valem a partir do início do exercício e param nas pausas. */
 function criaTimeline(o){
   const FOLGA=600,ESQ=40,ST={ok:'no tempo',cedo:'adiantada',tarde:'atrasada'};
   const X={ativa:false,on:false,tipo:'pulso',tit:'',m:[],n:[],desc:0,parado:null,fim:0,zero:0,ocio:0,ult:0,pxs:80,z:1,tudo:false,segue:true,alvo:0,sel:null,alvos:[],resT:0,resN:-1};
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
-  const bt=el('button','lt-btn','Timeline');bt.type='button';bt.id='ltBtn';bt.title='Mostrar o marcador de tempo e a posição de cada nota no exercício';
-  o.antesDe.before(bt);
-  const op=el('label','lt-op'),cx=el('input');cx.type='checkbox';cx.id='ltAtiva';cx.autocomplete='off';op.append(cx,'Ativar timeline');op.title='Registrar os marcadores de tempo e a posição de cada nota. Desmarcada, não usa processamento';o.opcao(op);
+  const bt=el('button','lt-btn','Timeline');bt.type='button';bt.id='ltBtn';
+  const op=el('label','lt-op'),cx=el('input');cx.type='checkbox';cx.id='ltAtiva';cx.autocomplete='off';op.append(cx,'Ativar timeline');op.title='Registrar os marcadores de tempo e a posição de cada nota. Desmarcada, não usa processamento';
+  const par=el('div','lt-par');par.append(op,bt);o.antesDe.before(par);
   const box=el('section','lt-box');box.id='ltBox';box.hidden=true;box.setAttribute('aria-label','Timeline');
   box.innerHTML='<div class="lt-top"><b></b><span class="lt-res"></span><span class="lt-acts"><button type="button" data-k="vivo" hidden>Ao vivo</button><button type="button" data-k="tudo" aria-pressed="false">Ver tudo</button><button type="button" data-k="menos" aria-label="Diminuir o zoom">−</button><button type="button" data-k="mais" aria-label="Aumentar o zoom">+</button><button type="button" data-k="fechar">Fechar</button></span></div>'
     +'<div class="lt-rol" tabindex="0"><div class="lt-in"><canvas role="img"></canvas></div><div class="lt-vazio">Toque em Iniciar: os marcadores de tempo e as notas que você tocar aparecem aqui.</div></div>';
@@ -1255,8 +1258,8 @@ function criaTimeline(o){
     if(v){paleta=null;tit.textContent='Timeline'+(X.tit?' · '+X.tit:'');redesenha();}
     if(!ini&&o.mudou)o.mudou();
   }
-  function ativa(v,guarda){   // liga e desliga tudo: sem a caixa marcada, o botão e o painel somem
-    X.ativa=cx.checked=v;bt.hidden=!v;
+  function ativa(v,guarda){   // liga e desliga tudo: sem a caixa marcada, o botão fica apagado e o painel se fecha
+    X.ativa=cx.checked=v;bt.disabled=!v;bt.title=v?'Mostrar o marcador de tempo e a posição de cada nota no exercício':'Marque "Ativar timeline" para usar';
     if(guarda)try{localStorage.setItem(o.chave+'.ativa',v?'1':'0');}catch(e){}
     if(!v){api.limpa();if(!box.hidden)mostra(false,true);}
   }
@@ -1331,7 +1334,7 @@ function criaTimeline(o){
 /* ===== fim do bloco Timeline ===== */
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
-const TL=criaTimeline({chave:"keyScaleAcademy.timeline",opcao:c=>$("loop").closest(".opts").append(c),antesDe:$("go"),poe:p=>$("kbwrap").after(p),nome:n=>cur.nm[n%12],mudou:()=>drawDots()});
+const TL=criaTimeline({chave:"keyScaleAcademy.timeline",antesDe:$("go"),poe:p=>$("kbwrap").after(p),nome:n=>cur.nm[n%12],mudou:()=>drawDots()});
 let tlN=0; // notas da escala já tocadas pelo aplicativo, para destacar o começo de cada tempo
 const tlAtraso=()=>ac?(ac.outputLatency||ac.baseLatency||0)*1000:0; // o marcador fica onde o som é ouvido
 function tlInicia(){
