@@ -137,6 +137,7 @@ select:disabled{opacity:.5}
 .mmsg{margin:6px 4px 0;font-size:.9rem;font-weight:600;line-height:1.3;min-height:1.3em}
 .mmsg[hidden]{display:none}
 .mmsg::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--muted)}
+.mmsg .marca{margin:2px 0 2px 8px;padding:6px 14px}
 .mmsg.good::before{background:var(--good)}
 .mmsg.bad::before{background:var(--bad)}
 .mhelp{width:min(540px,92vw);max-height:86dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.95rem;line-height:1.45}
@@ -224,7 +225,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 b</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 c</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -325,7 +326,7 @@ for(let m=KMIN;m<=KMAX;m++){
   if(isW){ cx[m]=(wc+(m===KMAX?.5:({0:.35,4:.65,5:.35,11:.65}[pc]||.5)))*ww; b.style.left=(wc*ww)+"%"; b.style.width=ww+"%"; wc++; if(pc===0||m===KMIN)b.textContent=SH[pc]+(Math.floor(m/12)-1); }
   else { cx[m]=wc*ww; b.style.left=(wc*ww-ww*0.3)+"%"; b.style.width=(ww*0.6)+"%"; }
   b.setAttribute("aria-label",SH[pc]+(Math.floor(m/12)-1));
-  const hit=()=>{ensure();tone(m,2.4);flash(m,400);};
+  const hit=()=>{ensure();tone(m,2.4);flash(m,400);if(evalMode&&playing&&!midi.ok&&evOpen()){midi.ts=0;inOrder(m,performance.now());setTimeout(()=>release(m),400);}}; // sem o MIDI, a Avaliação também aceita as teclas da tela
   b.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"){e.preventDefault();hit();}});
   b.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){e.preventDefault();hit();}});
   b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit();}});
@@ -484,7 +485,6 @@ function step(){
 }
 const goTxt=()=>"Iniciar";
 function start(){
-  if(evalMode&&!midi.ok){askMidi();return;}
   ensure();tmStart();playing=true;idx=0;due=0;$("go").textContent="Parar";prReset();scrollToStart(true);
   tlInicia();if(evalMode)evStart();else step();
 }
@@ -620,7 +620,7 @@ function removeAluno(id){
 }
 
 /* ---------- Histórico: um registro por escala terminada ----------
-   {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo" ou "junto"), s:escala, k:tonalidade, o:oitavas, d:sentido (0 ascendente, 1 ambos, 2 descendente),
+   {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo", "junto" ou "solo", a Avaliação sem MIDI marcada pelo aluno), s:escala, k:tonalidade, o:oitavas, d:sentido (0 ascendente, 1 ambos, 2 descendente),
    e:erros, c:notas certas, ms:duração, b:BPM alcançado (null em "junto"), q:BPM escolhido}]}} */
 const HIST_KEY="keyScaleAcademy.historico", HIST_MAX=3000;
 let hist={v:1,alunos:{}}, histFail=false;
@@ -640,7 +640,7 @@ function histAdd(m,ctx,r){ // salva e devolve o resultado anterior do mesmo exer
 }
 
 /* ---------- Resumo ---------- */
-const MODO={aval:"Avaliação",estudo:"Estudo",junto:"Tocando junto"};
+const MODO={aval:"Avaliação",solo:"Avaliação sem MIDI",estudo:"Estudo",junto:"Tocando junto"};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 const pl=(n,um,varios)=>n+" "+(n===1?um:varios);
 const pct=r=>Math.round(100*r.c/(r.c+r.e||1));
@@ -650,8 +650,10 @@ function exName(r){
 }
 const fmtS=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 const fmtD=(t,h)=>new Date(t).toLocaleString("pt-BR",h?{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}:{day:"2-digit",month:"2-digit"});
+const acertou=r=>r.e?"Errei":"Acertei"; // Avaliação sem MIDI: o que o aluno marcou
 function diff(r,p){ // comparação em palavras
   if(!p)return "primeira vez";
+  if(r.m==="solo")return r.e===p.e?"igual":r.e?"antes tinha acertado":"antes tinha errado";
   if(r.m==="junto"){const d=pct(r)-pct(p);return d?Math.abs(d)+(d>0?" pontos acima":" pontos abaixo"):"mesmo acerto";}
   const e=r.e-p.e,b=r.b-p.b;
   return [e?pl(Math.abs(e),"erro","erros")+(e<0?" a menos":" a mais"):"mesmos erros",b?Math.abs(b)+" BPM "+(b>0?"mais rápido":"mais lento"):"mesmo BPM"].join(", ");
@@ -663,22 +665,23 @@ function renderResumo(keep){
   $("sumFail").hidden=!histFail;
   $("sumFilter").hidden=!l.length;
   box.replaceChildren();
-  if(!l.length){box.append(el("p","sumtxt","Ainda não há exercícios salvos. Conecte o teclado MIDI e toque uma escala até o fim: o resultado aparece aqui."));return;}
+  if(!l.length){box.append(el("p","sumtxt","Ainda não há exercícios salvos. Toque uma escala até o fim com o teclado MIDI, ou faça a Avaliação sem ele e marque se acertou: o resultado aparece aqui."));return;}
   const g=new Map(); // exercício -> resultados, com o mais recente primeiro na lista
   l.forEach(r=>{const k=exKey(r),a=g.get(k)||[];g.delete(k);a.push(r);g.set(k,a);});
   sel.replaceChildren(...[...g].reverse().map(([k,a])=>new Option(MODO[a[0].m]+": "+exName(a[0])+" ("+a.length+")",k)));
   if(keep&&g.has(old))sel.value=old;
-  const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto";
+  const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
   const tiles=el("div","tiles"), tile=(t,v,n)=>{const e=el("div","tile");e.append(el("span","",t),el("b","",v),el("small","",n));tiles.append(e);};
-  const val=r=>j?pct(r)+"% certas":r.b+" BPM", sub=r=>(r.e?pl(r.e,"erro","erros"):"sem erros")+" · "+fmtD(r.t);
+  const val=r=>solo?acertou(r):j?pct(r)+"% certas":r.b+" BPM", sub=r=>(solo?r.b+" BPM":r.e?pl(r.e,"erro","erros"):"sem erros")+" · "+fmtD(r.t);
   tile("Primeiro",val(a[0]),sub(a[0]));
   if(p)tile("Anterior",val(p),sub(p));
   tile("Último",val(u),sub(u));
   const clean=a.filter(r=>!r.e);
-  if(!j)tile("Mais rápido sem erros",clean.length?Math.max(...clean.map(r=>r.b))+" BPM":"—",clean.length?pl(clean.length,"vez","vezes")+" sem erros em "+a.length:"ainda não houve");
+  if(!j)tile(solo?"Mais rápido que acertou":"Mais rápido sem erros",clean.length?Math.max(...clean.map(r=>r.b))+" BPM":"—",clean.length?(solo?"acertou ":"")+pl(clean.length,"vez","vezes")+(solo?" em ":" sem erros em ")+a.length:"ainda não houve");
   box.append(tiles);
   if(p)box.append(el("p","sumtxt","Do anterior para o último: "+diff(u,p)+". Desde o primeiro: "+diff(u,a[0])+"."));
-  if(a.length>1){
+  if(solo);
+  else if(a.length>1){
     const last=a.slice(-40), w=el("div","charts");
     if(j)w.append(chart(last,"Notas certas (%)",pct,100));
     else w.append(chart(last,"Velocidade alcançada (BPM)",r=>r.b),chart(last,"Erros por escala",r=>r.e));
@@ -693,7 +696,7 @@ function renderResumo(keep){
   const tbd=el("tbody"), th=el("thead");th.append(hr);
   rows.reverse().slice(0,sumMax).forEach(([r,p])=>{
     const tr=el("tr");
-    [fmtD(r.t,1),MODO[r.m],exName(r),r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
+    [fmtD(r.t,1),MODO[r.m],exName(r),r.m==="solo"?acertou(r):r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
     tbd.append(tr);
   });
   tb.append(th,tbd);tw.append(tb);box.append(tw);
@@ -1078,7 +1081,7 @@ function criaGravacoes(o){
 /* ===== fim do bloco Gravações ===== */
 
 /* ---------- Ligação das gravações com este aplicativo ---------- */
-const recDesc=x=>({tit:exName(x).split(" · ")[0]+" ("+MODO[x.m]+")",det:exName(x).split(" · ").slice(1).join(" · "),txt:x.m==="junto"?pct(x)+"% certas":errTxt(x.e)+", "+x.b+" BPM"});
+const recDesc=x=>({tit:exName(x).split(" · ")[0]+" ("+MODO[x.m]+")",det:exName(x).split(" · ").slice(1).join(" · "),txt:x.m==="solo"?acertou(x)+" (marcado pelo aluno), "+x.b+" BPM":x.m==="junto"?pct(x)+"% certas":errTxt(x.e)+", "+x.b+" BPM"});
 const recEx=c=>({tit:exName(c).split(" · ")[0],det:exName(c).split(" · ").slice(1).join(" · ")});
 const GV=criaGravacoes({
   app:"Key Scale Academy",db:"keyScaleAcademy",loja:"gravacoes",chaveEntrada:"keyScaleAcademy.entradaEscolhida",
@@ -1354,7 +1357,7 @@ const held=new Map(); // nota -> hora em que foi pressionada
 function prReset(){
   TL.fim();
   if(pr.ctx&&pr.ok+pr.err>=pr.ctx.n&&pr.ok)histAdd("junto",pr.ctx,{e:pr.err,c:pr.ok,ms:Math.round(pr.tN-pr.t0),b:null}); // tocou junto pelo menos uma escala inteira
-  Object.assign(pr,{idx:0,sh:[],lastM:null,err:0,miss:false,res:null,ok:0,laps:[],run:null,ctx:exCtx()});pr.last.clear();prShow();
+  Object.assign(pr,{idx:0,sh:[],lastM:null,err:0,miss:false,res:null,ok:0,laps:[],run:null,ctx:exCtx()});pr.last.clear();ev.ask=0;prShow();
 }
 function prSay(t,c){const e=$("mmsg");e.hidden=!t;e.textContent=t;e.className="mmsg"+(c?" "+c:"");}
 const agudo=()=>$("dir").value==="desc"?" (a nota mais aguda)":"";
@@ -1467,9 +1470,10 @@ const clkUI=()=>{$("clk").checked=clk[evalMode?"aval":"estudo"];};
 $("clk").onchange=e=>{clk[evalMode?"aval":"estudo"]=e.target.checked;try{localStorage.setItem("ksa-click",JSON.stringify(clk));}catch(err){}if(!playing)prShow();}; // vale na hora, sem parar a escala
 $("ltAtiva").closest(".lt-par").before($("clkPar"));clkUI();
 const ENTRADA=4;
-const ev={n:0,next:0,start:0,timer:null,shown:0,q:[]};
+const ev={n:0,next:0,start:0,timer:null,shown:0,q:[],ask:0}; // ask: voltas tocadas sem o MIDI, à espera do aluno marcar se acertou
+const evDur=()=>seq.length*15/bpmVal; // duração da escala, em segundos
 function evStart(){
-  Object.assign(ev,{n:0,next:ac.currentTime+.15,shown:0,q:[]});
+  Object.assign(ev,{n:0,next:ac.currentTime+.15,shown:0,q:[],ask:0});
   clearInterval(ev.timer);ev.timer=setInterval(evTick,25);evTick();
 }
 function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes da hora
@@ -1484,6 +1488,7 @@ function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes d
   }
   if(ev.n<=ENTRADA)ev.start=ev.next+(ENTRADA-ev.n)*beat;
   while(ev.q.length&&ev.q[0]<=ac.currentTime){ev.q.shift();ev.shown++;if(ev.shown<=ENTRADA+1)prShow();}
+  if(!midi.ok&&!$("loop").checked&&evNada()&&ev.n>ENTRADA&&ac.currentTime>=ev.start+evDur())stop(); // sem o MIDI não dá para saber quando a escala terminou: conta o tempo dela
 }
 function click(t,strong){
   const o=ac.createOscillator(),g=ac.createGain();
@@ -1492,14 +1497,24 @@ function click(t,strong){
   o.connect(g).connect(master);o.start(t);o.stop(t+.06);
 }
 function evOpen(){return playing&&ac.currentTime>=ev.start-.25;} // aceita a primeira nota um pouco adiantada
+const evNada=()=>!pr.idx&&!pr.err&&!pr.laps.length; // nenhuma nota chegou
+function evMarca(ok){ // sem o MIDI, quem confere é o aluno
+  if(!ev.ask)return;
+  histAdd("solo",exCtx(),{e:ok?0:1,c:ok?1:0,ms:Math.round(evDur()*1000),b:bpmVal});
+  pr.res={c:ok?"good":"bad",t:"Você marcou: "+(ok?"acertei":"errei")+". Ficou salvo no Resumo."};ev.ask=0;prShow();
+}
 function evShow(){
-  if(!midi.ok){prSay("Conecte o teclado MIDI para usar a Avaliação.");return;}
   if(!playing){
+    if(ev.ask){
+      prSay("Tocou "+(ev.ask>1?"as "+ev.ask+" voltas certas?":"a escala certa?"));
+      [["Acertei",true],["Errei",false]].forEach(([t,ok])=>{const b=el("button","sbtn marca",t);b.onclick=()=>evMarca(ok);$("mmsg").append(b);});
+      return;
+    }
     if(pr.res)prSay(pr.res.t,pr.res.c);
-    else prSay("Clique em Iniciar. Depois de "+ENTRADA+(clk.aval?" clicks":" tempos")+", toque a escala"+(agudo()?" descendo":"")+", na oitava que quiser.");
+    else prSay("Clique em Iniciar. Depois de "+ENTRADA+(clk.aval?" clicks":" tempos")+", toque a escala"+(agudo()?" descendo":"")+", na oitava que quiser."+(midi.ok?"":" Sem o MIDI, você mesmo marca se acertou."));
     return;
   }
-  if(!pr.idx&&!pr.err&&!pr.laps.length){prSay(ev.shown<=ENTRADA?"Entrada: "+Math.max(1,ev.shown)+" de "+ENTRADA:"Toque a escala.");return;}
+  if(evNada()){prSay(ev.shown<=ENTRADA?"Entrada: "+Math.max(1,ev.shown)+" de "+ENTRADA:"Toque a escala.");return;}
   const l=pr.laps.length;
   prSay(($("loop").checked?"Volta "+(l+1)+": ":"")+pr.idx+" de "+seq.length+(pr.err?" · "+errTxt(pr.err):"")
     +(l?" | Volta "+l+": "+errTxt(pr.laps[l-1].err)+", "+pr.laps[l-1].bpm+" BPM":""),pr.miss?"bad":"good");
@@ -1507,6 +1522,7 @@ function evShow(){
 function evStop(){
   clearInterval(ev.timer);
   if(master){const old=master;old.gain.cancelScheduledValues(0);old.gain.value=0;master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);setTimeout(()=>old.disconnect(),300);} // corta clicks já agendados
+  if(!midi.ok&&evNada()&&ev.n>ENTRADA)ev.ask=Math.max(0,Math.floor((ac.currentTime-ev.start)/evDur()+.05));
   const l=pr.laps.length, err=pr.laps.reduce((a,x)=>a+x.err,pr.err), bpm=l?Math.round(pr.laps.reduce((a,x)=>a+x.bpm,0)/l):0;
   pr.res=l?{c:err?"bad":"good",t:(l>1?l+" voltas completas, ":"Escala completa, ")+(err?"com ":"")+errTxt(err)+". Velocidade: "+bpm+" BPM (escolhida: "+bpmVal+" BPM)."+(l===1?pr.antes:"")}
     :pr.idx||pr.err?{c:"bad",t:"Parou antes do fim da escala, "+(err?"com ":"")+errTxt(err)+"."}:null;
