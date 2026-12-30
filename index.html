@@ -215,6 +215,8 @@ select:disabled{opacity:.5}
 @media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.campo:has(#dir),.campo:has(#modo){width:122px}.num button{width:33px}}
 @media (max-width:700px){.bar .tmr{order:-1}.bar .campo:has(#modo){order:-2}.bar .gv-par{order:1}.bar .go{order:2}.bar{gap:8px}}
 @media (max-width:1239px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 10px}.bar .lt-par .lt-op{padding:0 8px;gap:5px}.bar .lt-par .lt-btn{padding:0 9px}}
+/* tablet deitado: com Ativar click, os botões continuam em uma linha só */
+@media (min-width:1100px) and (max-width:1420px){.bar{gap:5px}.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .campo:has(#dir),.bar .campo:has(#modo){width:112px}.bar .campo:has(#bpm){width:100px}.bar .num button{width:28px}.bar .gv-btn{padding:0 7px}.bar .lt-par .lt-op{padding:0 6px}.bar .lt-par .lt-btn{padding:0 7px}.bar .go{min-width:80px;padding-left:9px;padding-right:9px}}
 @media (max-width:700px){main:has(#ltBox:not([hidden])){overflow-y:auto}}
 </style>
 </head>
@@ -222,7 +224,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 b</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -256,6 +258,7 @@ select:disabled{opacity:.5}
           <label><input type="checkbox" id="loop" autocomplete="off" checked> Repetir</label>
         </div>
         <div class="tmr" title="Tempo praticado (só conta enquanto a escala ou o click toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+        <div class="lt-par" id="clkPar"><label class="lt-op" title="Som de metrônomo: um click por tempo"><input type="checkbox" id="clk" autocomplete="off">Ativar click</label></div>
         <button class="go" id="go">Iniciar</button>
       </div>
     </section>
@@ -466,6 +469,7 @@ function step(){
   const beat=60/bpmVal/4, m=seq[idx]; // 4 notas por tempo
   if(!due)due=performance.now();
   const off=Math.max(-.019,Math.min(.02,(due-performance.now())/1000));
+  if(clk.estudo&&tlN%4===0)click(ac.currentTime+.02+off,tlN%16===0); // junto com a primeira das 4 notas do tempo
   TL.marca({t:performance.now()+(.02+off)*1000+tlAtraso(),iv:beat*1000,rot:cur.nm[m%12],pcs:[m%12],forte:tlN++%4===0});
   tone(m,Math.min(2.4,Math.max(.35,beat*3)),off); flash(m,Math.max(40,beat*800)); mark(m);
   idx++;
@@ -1456,6 +1460,12 @@ function inOrder(note,now){
 }
 
 /* ---------- Avaliação: click no lugar do som, sem nada que mostre a próxima nota ---------- */
+// "Ativar click": uma escolha para cada modo. Na Avaliação começa ligado; no Estudo, desligado
+const clk={estudo:false,aval:true};
+try{const o=JSON.parse(localStorage.getItem("ksa-click"));for(const k in clk)if(o&&typeof o[k]==="boolean")clk[k]=o[k];}catch(e){}
+const clkUI=()=>{$("clk").checked=clk[evalMode?"aval":"estudo"];};
+$("clk").onchange=e=>{clk[evalMode?"aval":"estudo"]=e.target.checked;try{localStorage.setItem("ksa-click",JSON.stringify(clk));}catch(err){}if(!playing)prShow();}; // vale na hora, sem parar a escala
+$("ltAtiva").closest(".lt-par").before($("clkPar"));clkUI();
 const ENTRADA=4;
 const ev={n:0,next:0,start:0,timer:null,shown:0,q:[]};
 function evStart(){
@@ -1466,7 +1476,7 @@ function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes d
   const beat=60/bpmVal;
   if(ev.next<ac.currentTime-.5)ev.next=ac.currentTime+.05; // a página ficou parada: não despeja os clicks atrasados
   while(ev.next<ac.currentTime+.12){
-    click(ev.next,ev.n%4===0);
+    if(clk.aval)click(ev.next,ev.n%4===0);
     const t=performance.now()+(ev.next-ac.currentTime)*1000+tlAtraso(),iv=beat*1000,ent=ev.n<ENTRADA; // um traço por click e, depois da entrada, um para cada uma das 4 notas do tempo
     TL.marca({t,iv:ent?iv:iv/4,rot:String(ev.n%4+1),ent});
     if(!ent)for(let i=1;i<4;i++)TL.marca({t:t+iv*i/4,iv:iv/4,forte:false});
@@ -1486,7 +1496,7 @@ function evShow(){
   if(!midi.ok){prSay("Conecte o teclado MIDI para usar a Avaliação.");return;}
   if(!playing){
     if(pr.res)prSay(pr.res.t,pr.res.c);
-    else prSay("Clique em Iniciar. Depois de "+ENTRADA+" clicks, toque a escala"+(agudo()?" descendo":"")+", na oitava que quiser.");
+    else prSay("Clique em Iniciar. Depois de "+ENTRADA+(clk.aval?" clicks":" tempos")+", toque a escala"+(agudo()?" descendo":"")+", na oitava que quiser.");
     return;
   }
   if(!pr.idx&&!pr.err&&!pr.laps.length){prSay(ev.shown<=ENTRADA?"Entrada: "+Math.max(1,ev.shown)+" de "+ENTRADA:"Toque a escala.");return;}
@@ -1505,7 +1515,7 @@ function evStop(){
 function setMode(v){
   if(playing)stop();
   evalMode=v;
-  $("modo").value=v?"aval":"estudo";
+  $("modo").value=v?"aval":"estudo";clkUI();
   $("go").textContent=goTxt();$("show").disabled=v;
   try{localStorage.setItem("ksa-mode",v?"aval":"est");}catch(e){}
   drawDots();prReset();
