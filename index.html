@@ -222,7 +222,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v29/12 c</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -983,7 +983,7 @@ function criaGravacoes(o){
     }
   }
   async function baixa(x,it){
-    try{salva(await arquivo(x));diz('O arquivo vai para a pasta Downloads.',0,it);}
+    try{const f=await arquivo(x);salva(f);diz('O arquivo vai para a pasta Downloads com o nome “'+f.name+'”.',0,it);}
     catch(e){diz('Não foi possível preparar o arquivo.',1,it);}
   }
 
@@ -994,6 +994,7 @@ function criaGravacoes(o){
     const era=som&&it.contains(som);cala();if(era)return;
     if(!g.on&&!g.ocupado)fechaEntrada();
     const a=som=el('audio');a.controls=true;a.src=URL.createObjectURL(x.r.blob);
+    a.setAttribute('controlslist','nodownload'); // o Baixar do menu do tocador salvaria com um código no lugar do nome: o certo é o nosso botão Baixar
     a.onerror=()=>{if(som===a)diz('Não foi possível tocar esta gravação.',1,it);};
     a.addEventListener('loadedmetadata',()=>{ // alguns formatos não trazem a duração: ir ao fim uma vez faz o navegador descobrir
       const toca=()=>a.play().catch(()=>{});
