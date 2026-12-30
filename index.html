@@ -45,6 +45,11 @@ label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;white-
 select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
 .bar{display:flex;align-items:center;gap:8px 14px;margin-top:8px;flex-wrap:wrap}
 .campo{flex:none;width:122px}
+/* evolução dos ciclos, na borda de baixo do quadro */
+.panel{position:relative}
+.cyc{position:absolute;left:12px;right:12px;bottom:2px;height:5px;border-radius:3px;background:var(--line);overflow:hidden;pointer-events:none}
+.cyc[hidden]{display:none}
+.cyc i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
 .campo #dir,.campo #modo{height:38px}
 .fimb{display:flex;align-items:center;gap:8px;margin-left:auto}
 .num{display:flex}
@@ -251,7 +256,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 j</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 k</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
@@ -286,6 +291,7 @@ select:disabled{opacity:.5}
         <button class="go" id="go">Iniciar</button>
         </div>
       </div>
+      <div class="cyc" id="cyc" aria-hidden="true" hidden><i></i></div>
     </section>
     <p class="mmsg" id="mmsg" hidden></p>
   </div>
@@ -516,6 +522,13 @@ function preTick(){
   if(!pre.n&&falta<.05){preFim();due=performance.now()+falta*1000;timer=setTimeout(step,Math.max(0,falta*1000));}
 }
 function preFim(){pre.on=false;clearInterval(pre.timer);MT.numero(0);}
+// barra fina: quanto dos ciclos já foi tocado; em "Sem parar" não aparece
+function barraCic(){
+  const N=playing?ciclos():0,L=seq.length,c=$("cyc");let x=0,n=0;
+  if(N&&!evalMode){const l=L-($("dir").value==="ambos"?1:0);x=volta*l+idx;n=(N-1)*l+L;}   // com "Ambos", a nota final só toca na última volta
+  else if(N){n=N*L;x=!midi.ok&&evNada()?Math.floor(Math.max(0,ac.currentTime-ev.start)/evDur()*L):pr.laps.length*L+pr.idx;}   // sem o MIDI, conta o tempo da escala
+  c.hidden=!N;c.firstChild.style.width=n?Math.min(100,x/n*100)+"%":"0";
+}
 function step(){
   if(!playing)return;
   const beat=60/bpmVal/4, m=seq[idx]; // 4 notas por tempo
@@ -524,7 +537,7 @@ function step(){
   if(clk.estudo&&tlN%4===0)click(ac.currentTime+.02+off,forte(tlN/4)); // junto com a primeira das 4 notas do tempo
   TL.marca({t:performance.now()+(.02+off)*1000+tlAtraso(),iv:beat*1000,rot:cur.nm[m%12],pcs:[m%12],forte:tlN++%4===0});
   tone(m,Math.min(2.4,Math.max(.35,beat*3)),off); flash(m,Math.max(40,beat*800)); mark(m);
-  idx++;
+  idx++;barraCic();
   const N=ciclos(),mais=!N||volta+1<N, L=seq.length-(mais&&$("dir").value==="ambos"?1:0); // na última volta, a escala vai até a nota final
   due+=beat*1000;
   const wait=Math.max(0,due-performance.now());
@@ -1463,7 +1476,7 @@ function prMark(){ // Estudo, sem a escala tocando: a bolinha em destaque é a p
   if(!kb.querySelector(".dot.on"))keys[m].classList.add("nx"); // descida da menor melódica: nota sem bolinha
 }
 function prShow(){
-  prMark();
+  prMark();barraCic();
   if(evalMode){evShow();return;}
   if(!midi.ok){prSay("");return;}
   if(pre.on){prSay("Prepare-se: a escala começa depois do countdown.");return;}
@@ -1565,7 +1578,7 @@ $("clk").onchange=e=>{clk[evalMode?"aval":"estudo"]=e.target.checked;try{localSt
 $("cont").addEventListener("change",()=>{if(!playing)prShow();}); // muda o texto da entrada
 $("ltAtiva").closest(".lt-par").before($("mt"));clkUI();
 MT=criaMetronomo({bpm:()=>bpmVal,som:$("clk"),ciclos:"cicl"});
-$("cicl").addEventListener("change",()=>{ciclUI();cfgSave();});
+$("cicl").addEventListener("change",()=>{ciclUI();cfgSave();barraCic();});
 const forte=n=>MT.compasso()>1&&n%MT.compasso()===0; // primeiro clique do compasso; n conta a partir do início da escala
 const ev={n:0,next:0,start:0,timer:null,shown:0,q:[],ask:0,ent:4}; // ent: tempos da entrada; ask: voltas tocadas sem o MIDI, à espera do aluno marcar se acertou
 const evDur=()=>seq.length*15/bpmVal; // duração da escala, em segundos
@@ -1585,6 +1598,7 @@ function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes d
   }
   if(ev.ent&&ev.n<=ev.ent)ev.start=ev.next+(ev.ent-ev.n)*beat;
   while(ev.q.length&&ev.q[0]<=ac.currentTime){ev.q.shift();ev.shown++;if(ev.shown<=ev.ent+1){MT.numero(ev.ent+1-ev.shown);prShow();}}
+  if(!midi.ok&&evNada())barraCic();
   if(!midi.ok&&ciclos()&&evNada()&&ev.n>ev.ent&&ac.currentTime>=ev.start+ciclos()*evDur())stop(); // sem o MIDI não dá para saber quando a escala terminou: conta o tempo dela
 }
 function click(t,strong){
