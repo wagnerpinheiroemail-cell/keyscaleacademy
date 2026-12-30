@@ -45,7 +45,6 @@ label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;white-
 select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
 .bar{display:flex;align-items:center;gap:8px 14px;margin-top:8px;flex-wrap:wrap}
 .campo{flex:none;width:122px}
-.campo:has(#dir),.campo:has(#modo){width:140px}
 .campo #dir,.campo #modo{height:38px}
 .fimb{display:flex;align-items:center;gap:8px;margin-left:auto}
 .num{display:flex}
@@ -232,11 +231,19 @@ select:disabled{opacity:.5}
 .mt-num[hidden]{display:none}
 .mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
 /* ===== fim do bloco Metrônomo ===== */
-@media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.campo:has(#dir),.campo:has(#modo){width:122px}.num button{width:33px}}
+@media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.campo{width:112px}.num button{width:33px}}
 @media (max-width:700px){.bar .fimb{order:2;flex:1 0 100%}.bar .campo:has(#modo){order:-2}.bar .gv-par{order:1}.bar{gap:8px}}
 @media (max-width:1239px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 10px}.bar .lt-par .lt-op{padding:0 8px;gap:5px}.bar .lt-par .lt-btn{padding:0 9px}}
 /* tablet deitado: os botões continuam em uma linha só */
-@media (min-width:1100px) and (max-width:1420px){.bar{gap:5px}.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .campo:has(#dir),.bar .campo:has(#modo){width:112px}.bar .gv-btn{padding:0 7px}.bar .lt-par .lt-op{padding:0 6px}.bar .lt-par .lt-btn{padding:0 7px}.bar .go{min-width:80px;padding-left:9px;padding-right:9px}}
+@media (min-width:1100px) and (max-width:1420px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 7px}.bar .lt-par .lt-op{padding:0 6px}.bar .lt-par .lt-btn{padding:0 7px}.bar .go{min-width:80px;padding-left:9px;padding-right:9px}}
+/* as duas linhas do painel: tudo com 38 px de altura e alinhado pela base; Modo e Sentido têm a largura das colunas de cima */
+.panel select,.panel .sbtn,.bar .lt-par,.bar .gv-btn,.bar .go,.fimb{box-sizing:border-box;height:38px}
+.panel select,.panel .sbtn,.bar .go{padding-top:0;padding-bottom:0}
+.bar{align-items:flex-end;gap:8px}
+.bar .campo{width:calc((100% - 48px)/7.9)}
+.bar .lt-par,.bar .go{border-radius:8px}.bar .gv-par .gv-btn:first-child{border-radius:8px 0 0 8px}.bar .gv-par .gv-btn:last-child{border-radius:0 8px 8px 0}.bar .lt-par .lt-btn{border-radius:0 7px 7px 0}.bar .lt-par .mt-btn{border-radius:7px}
+@media (max-width:960px){.bar .campo{width:calc((100% - 24px)/4)}}
+@media (max-width:700px){.bar .campo{width:calc((100% - 16px)/3)}}
 @media (max-width:700px){main:has(#ltBox:not([hidden])){overflow-y:auto}}
 </style>
 </head>
@@ -244,7 +251,7 @@ select:disabled{opacity:.5}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 g</small></h1>
+      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 h</small></h1>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
         <button class="ib" id="clr" aria-label="Cores dos indicadores" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .3-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
