@@ -112,7 +112,7 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
 /* resultados: tons dentro de cada modo */
 .tomb{display:block;border:0!important;background:none!important;color:inherit;font:inherit;font-weight:600;padding:4px 0!important;text-align:left;white-space:normal;cursor:pointer}.tomb::before{content:'▸';display:inline-block;width:1.1em;color:var(--muted)}.tomb[aria-expanded=true]::before{content:'▾'}
-.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#9a5b00;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}#resumo .tomh td{padding-top:10px;font-size:.8rem;font-weight:700;color:inherit}.tomr.cg td:first-child{white-space:nowrap!important}.tomr .tn{display:inline-block;min-width:4.9rem}.gd{display:inline-grid;grid-template-columns:repeat(var(--gn),1.8rem);gap:0;text-align:center;font-size:.95rem;font-variant-numeric:tabular-nums;vertical-align:baseline}.gd b{font-weight:700}.gd i{font-style:normal;opacity:.5}.tomh .gd{font-size:.86rem}.tomh .gd b{color:#6a3fc4}.tgr,.gd.lg{display:none}.tgr .gd,.tgr .gd.lg{display:grid;grid-template-columns:repeat(var(--gn),1fr);gap:0}.tgr.lg:not([hidden]){display:table-row}.tomr.cg.lg td{border-bottom:0}#resumo .tgr td{padding-top:0}@media(max-width:640px){.tomr:not(.tgr) .gd{display:none}.tgr:not([hidden]){display:table-row}.tomr.cg td{border-bottom:0}}.gd .g{color:#1b7a3a}.gd .a{color:#9a5b00}.gd .r{color:#c0262d}@media(prefers-color-scheme:dark){.gd .g{color:#4cc46a}.gd .a{color:#f0b84a}.gd .r{color:#ff6b75}.tomh .gd b{color:#b3a4ff}}
+.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#9a5b00;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}#resumo .tomh td{padding-top:10px;font-size:.8rem;font-weight:700;color:inherit}.tomr.cg td:first-child{white-space:nowrap!important}.tomr .tn{display:inline-block;min-width:4.9rem}.gd{display:inline-grid;grid-template-columns:repeat(var(--gn),1.8rem);gap:0;text-align:center;font-size:.95rem;font-variant-numeric:tabular-nums;vertical-align:baseline}.gd b{font-weight:700}.gd i{font-style:normal;opacity:.5}.gd .n{color:var(--muted)}.tomh .gd{font-size:.86rem}.tomh .gd b{color:#6a3fc4}.tgr,.gd.lg{display:none}.tgr .gd,.tgr .gd.lg{display:grid;grid-template-columns:repeat(var(--gn),1fr);gap:0}.tgr.lg:not([hidden]){display:table-row}.tomr.cg.lg td{border-bottom:0}#resumo .tgr td{padding-top:0}@media(max-width:640px){.tomr:not(.tgr) .gd{display:none}.tgr:not([hidden]){display:table-row}.tomr.cg td{border-bottom:0}}.gd .g{color:#1b7a3a}.gd .a{color:#9a5b00}.gd .r{color:#c0262d}@media(prefers-color-scheme:dark){.gd .g{color:#4cc46a}.gd .a{color:#f0b84a}.gd .r{color:#ff6b75}.tomh .gd b{color:#b3a4ff}}
 /* resultados: exercício, Limpar e Fechar sempre visíveis no topo */
 #resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
 #sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--muted)}
@@ -305,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 m</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 n</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -898,12 +898,13 @@ function limpaEx(n,apaga){
 }
 // Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
 // o: {tom(chave), cols:[[grau,nome]], tit, rot, sem}. Cada tom traz os graus lado a lado: o número é o de acertos, e a cor segue o percentual do grau. sem: a linha com o que ficou sem tom
-// "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos 3 respostas. Em gm, a chave sem tom ('.grau') é de quando ele não era guardado
+// "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos MIN_COR respostas. Em gm, a chave sem tom ('.grau') é de quando ele não era guardado
+const MIN_COR=5;   // com menos respostas que isso, o grau fica em cinza e nada entra em "Praticar mais": um erro só pesaria demais
 const tomAberto=new Set(),porCento=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
 function linhaTons(r,o,cels){
-  const ab=tomAberto.has(r.id),fim=` data-de="${r.id}"${ab?'':' hidden'}>`,cor=c=>{const p=porCento(c[0],c[1]);return p>=80?'g':p>=50?'a':'r'};
+  const ab=tomAberto.has(r.id),fim=` data-de="${r.id}"${ab?'':' hidden'}>`,cor=c=>{if(c[0]+c[1]<MIN_COR)return 'n';const p=porCento(c[0],c[1]);return p>=80?'g':p>=50?'a':'r'};
   const pior=s=>Object.entries(s).map(([t,c])=>({t,ok:c[0],bad:c[1]})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad);
-  const fraco=(l,nome,rot)=>{const f=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3);return f.length?`<small class="tomf">Praticar mais ${rot}: ${f.map(x=>nome(x.t)).join(', ')}</small>`:''};
+  const fraco=(l,nome,rot)=>{const f=l.filter(x=>x.ok+x.bad>=MIN_COR&&porCento(x.ok,x.bad)<80).slice(0,3);return f.length?`<small class="tomf">Praticar mais ${rot}: ${f.map(x=>nome(x.t)).join(', ')}</small>`:''};
   const l=pior(r.tons);if(!l.length)return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
   const gs={};Object.entries(r.gm).forEach(([k,v])=>somaG(gs,{[k.slice(k.indexOf('.')+1)]:v}));
   const cols=Object.values(r.gm).some(v=>v[0]+v[1])?o.cols:[],lg=cols.length>8?' lg':'',nomeG=Object.fromEntries(cols);
@@ -912,7 +913,7 @@ function linhaTons(r,o,cels){
     const g=cs?`<span class="gd${lg}" style="--gn:${cols.length}">${cs}</span>`:'';
     return `<tr class="tomr${c}${g?' cg'+lg:''}"${fim}<td><span class="tn">${nome}</span>${g}</td>${num}</tr>`+(g?`<tr class="tomr tgr${c}${lg}"${fim}<td colspan="4">${g}</td></tr>`:'');
   };
-  const cel=(t,[k,n])=>{const c=r.gm[t+'.'+k];return c&&c[0]+c[1]?`<b class="${cor(c)}" title="${n}: ${c[0]} de ${c[0]+c[1]} (${porCento(c[0],c[1])}%)">${c[0]}</b>`:'<i>–</i>'};
+  const cel=(t,[k,n])=>{const c=r.gm[t+'.'+k];return c&&c[0]+c[1]?`<b class="${cor(c)}" title="${n}: ${c[0]} de ${c[0]+c[1]} (${porCento(c[0],c[1])}%)${c[0]+c[1]<MIN_COR?'. A cor aparece a partir de '+MIN_COR+' respostas':''}">${c[0]}</b>`:'<i>–</i>'};
   const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
   return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}</td>${cels(r)}</tr>`
     +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
@@ -968,7 +969,7 @@ function renderResumo(keep){
     const m=new Map();l.forEach(r=>{const id=r.m+"|"+r.s,x=m.get(id)||{id,nome:MODO[r.m]+", "+r.s,s:SCALES.find(s=>s.n===r.s)||{},ok:0,bad:0,tons:{},gm:{}},e=r.e?1:0;x[e?"bad":"ok"]++;somaG(x.tons,{[r.k]:e?[0,1]:[1,0]});Object.entries(r.gn||{}).forEach(([g,v])=>somaG(x.gm,{[r.k+'.'+g]:v}));m.set(id,x);});
     const cel=x=>`<td>${x.ok+x.bad}</td><td>${x.ok}</td><td>${porCento(x.ok,x.bad)}%</td>`,ord=Object.keys(MODO),w=el("div","tw");
     w.innerHTML=`<table class="tomt"><thead><tr><th scope="col">Modo e escala</th><th scope="col">Vezes</th><th scope="col">Sem erros</th><th scope="col">Percentual</th></tr></thead><tbody>${[...m.values()].sort((a,b)=>ord.indexOf(a.id.split("|")[0])-ord.indexOf(b.id.split("|")[0])||b.ok+b.bad-a.ok-a.bad).map(r=>linhaTons(r,{tom:t=>keyEl.options[t].text,cols:[...new Set([...(r.s.i||[]),...(r.s.d||[])].map(x=>x%12))].sort((a,b)=>a-b).map(x=>[x,r.s.lab&&r.s.lab[x]||IV[x]]),tit:"Tonalidade",rot:"as tonalidades"},cel)).join("")}</tbody></table>`;
-    colB.append(el("h3","","Por modo e tonalidade"),el("p","sumtxt","Toque em uma linha para ver as tonalidades, da que mais precisa de treino à melhor. O percentual é de escalas tocadas sem erros. Em cada grau, o número é o de vezes que a nota saiu sem erro, e a cor segue o percentual dela: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo."),w);
+    colB.append(el("h3","","Por modo e tonalidade"),el("p","sumtxt","Toque em uma linha para ver as tonalidades, da que mais precisa de treino à melhor. O percentual é de escalas tocadas sem erros. Em cada grau, o número é o de vezes que a nota saiu sem erro, e a cor segue o percentual dela: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza."),w);
   }
   const days=new Set(l.map(r=>new Date(r.t).toDateString())).size;
   box.append(el("h3","","Todos os exercícios"),el("p","sumtxt",pl(l.length,"exercício","exercícios")+" em "+pl(days,"dia","dias")+"."));
@@ -1774,7 +1775,7 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
+  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
   semMidi:"Dá para ver, ouvir e tocar junto. Na Avaliação, você mesmo marca se acertou."
 });
 
