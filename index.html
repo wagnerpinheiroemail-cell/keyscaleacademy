@@ -305,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 p</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 q</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -627,6 +627,7 @@ const guiada=()=>evalMode&&troca()!=="auto";
 const troca=()=>{const v=$(evalMode?"trcA":"trc").value;return v==="off"||v==="auto"?v:+v;};
 const rapida=()=>troca()*60/bpmVal<.3; // notas curtas: ao tocar junto, valem também as vizinhas (OFF e AUTO dão falso)
 const espera=()=>!evalMode&&playing&&troca()==="auto";
+let estT0=0; // quando a escala do Estudo começou a tocar
 let sub=0,notaT=0,livN=0; // sub: cliques que a nota da vez já durou; notaT: quando ela começou; livN: cliques em OFF e AUTO
 function trocaUI(){
   const v=troca(),n=v*60/bpmVal,s=" ("+n.toFixed(n<1?2:1).replace(".",",")+" s)";
@@ -634,7 +635,7 @@ function trocaUI(){
   $("trc").hidden=evalMode;$("trcA").hidden=!evalMode;$("trcL").querySelector("label").htmlFor=evalMode?"trcA":"trc";$("prox").hidden=!(playing&&v==="off");
 }
 function comeca(){
-  sub=0;livN=0;const v=troca();
+  sub=0;livN=0;estT0=performance.now();const v=troca();
   if(v==="auto"){livre();prShow();}
   else if(v==="off"){notaVez();livre();}
   else step();
@@ -682,11 +683,12 @@ function start(){
   tlInicia();if(evalMode)evStart();else{preStart();prShow();}
   trocaUI();
 }
-function stop(){TL.fim();tmStop();playing=false;clearTimeout(timer);preFim();cortaClick();$("go").textContent=goTxt();mark(-1);
+function stop(){const voltas=!evalMode&&playing&&!pre.on&&!midi.ok&&troca()!=="auto"?volta:0,dur=estT0?performance.now()-estT0:0;TL.fim();tmStop();playing=false;clearTimeout(timer);preFim();cortaClick();$("go").textContent=goTxt();mark(-1);
   trocaUI();
   if(evalMode)evStop();
   else if(troca()==="auto"){const r=pr.idx?{t:"Parou antes do fim da escala"+(pr.err?", com "+errTxt(pr.err):"")+".",c:"bad"}:pr.res;prReset();pr.res=r;}
-  else{const r=pr.ok||pr.err?{t:alongTxt()+".",c:pr.err?"bad":"good"}:null;prReset();pr.res=r;}
+  else{const r=pr.ok||pr.err?{t:alongTxt()+".",c:pr.err?"bad":"good"}:null;prReset();pr.res=r;
+    if(voltas&&!r){const v=troca();ev.ask=voltas;ev.medida={ms:Math.round(dur/voltas),b:v==="off"?Math.round((seq.length*voltas-1)/Math.max(1,dur)*60000):Math.round(bpmVal/v)};}} // sem o MIDI, o usuário marca se acertou
   prShow();
 }
 function fim(){stop();GV.fimExercicio();} // os ciclos se completaram
@@ -840,7 +842,7 @@ function removeAluno(id){
 }
 
 /* ---------- Histórico: um registro por escala terminada ----------
-   {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo", "junto" ou "solo", a Avaliação sem MIDI marcada pelo usuário), s:escala, k:tonalidade, o:oitavas, d:sentido (0 ascendente, 1 ambos, 2 descendente),
+   {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo", "junto", "solo", a Avaliação sem MIDI marcada pelo usuário, ou "soloE", o Estudo sem MIDI, também marcado), s:escala, k:tonalidade, o:oitavas, d:sentido (0 ascendente, 1 ambos, 2 descendente),
    e:erros, c:notas certas, gn:{intervalo até a tônica, em semitons:[notas sem erro,notas com erro]}, ms:duração, b:BPM alcançado (null em "junto"), q:BPM escolhido, tr: na Avaliação, "off" ou os cliques por nota; sem tr, AUTO}]}, u:1 = BPM em notas por minuto; sem u, eram 4 notas por BPM} */
 const HIST_KEY="keyScaleAcademy.historico", HIST_MAX=3000;
 let hist={v:1,u:1,alunos:{}}, histFail=false, histMem=[]; // histMem: sem usuário, só até fechar a página
@@ -866,7 +868,7 @@ function histAdd(m,ctx,r){ // salva e devolve o resultado anterior do mesmo exer
 }
 
 /* ---------- Resumo ---------- */
-const MODO={aval:"Avaliação",solo:"Avaliação sem MIDI",estudo:"Estudo",junto:"Tocando junto"};
+const MODO={aval:"Avaliação",solo:"Avaliação sem MIDI",estudo:"Estudo",soloE:"Estudo sem MIDI",junto:"Tocando junto"};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 const pl=(n,um,varios)=>n+" "+(n===1?um:varios);
 const pct=r=>Math.round(100*r.c/(r.c+r.e||1));
@@ -880,10 +882,11 @@ function exName(r){
 }
 const fmtS=ms=>(ms/1000).toFixed(1).replace(".",",")+" s";
 const fmtD=(t,h)=>new Date(t).toLocaleString("pt-BR",h?{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}:{day:"2-digit",month:"2-digit"});
+const marcado=r=>r.m==="solo"||r.m==="soloE";
 const acertou=r=>r.e?"Errei":"Acertei"; // Avaliação sem MIDI: o que o usuário marcou
 function diff(r,p){ // comparação em palavras
   if(!p)return "primeira vez";
-  if(r.m==="solo")return r.e===p.e?"igual":r.e?"antes tinha acertado":"antes tinha errado";
+  if(marcado(r))return r.e===p.e?"igual":r.e?"antes tinha acertado":"antes tinha errado";
   if(r.m==="junto"){const d=pct(r)-pct(p);return d?Math.abs(d)+(d>0?" pontos acima":" pontos abaixo"):"mesmo acerto";}
   const e=r.e-p.e,b=r.b-p.b;
   return [e?pl(Math.abs(e),"erro","erros")+(e<0?" a menos":" a mais"):"mesmos erros",b?Math.abs(b)+" BPM "+(b>0?"mais rápido":"mais lento"):"mesmo BPM"].join(", ");
@@ -939,12 +942,12 @@ function renderResumo(keep){
     const n=el("p","semu"),b=el("button","sbtn","Criar usuário");b.type="button";b.onclick=()=>{$("resumo").close();openAluno(false);};
     n.append(el("span","","Você está sem usuário: estes resultados somem ao fechar a página. "+(antigos()?"Há resultados salvos antes neste aparelho, e você pode trazê-los ao criar um usuário.":"Para guardar os próximos, crie um usuário.")),b);box.append(n);
   }
-  if(!l.length){box.append(el("p","sumtxt",(aluno?"Ainda não há exercícios salvos. ":"Ainda não há exercícios. ")+"Toque uma escala até o fim com o teclado MIDI, ou faça a Avaliação sem ele e marque se acertou: o resultado aparece aqui."));return;}
+  if(!l.length){box.append(el("p","sumtxt",(aluno?"Ainda não há exercícios salvos. ":"Ainda não há exercícios. ")+"Toque uma escala até o fim com o teclado MIDI, ou faça o Estudo ou a Avaliação sem ele e marque se acertou: o resultado aparece aqui."));return;}
   const g=new Map(); // exercício -> resultados, com o mais recente primeiro na lista
   l.forEach(r=>{const k=exKey(r),a=g.get(k)||[];g.delete(k);a.push(r);g.set(k,a);});
   sel.replaceChildren(...[...g].map(([k,a])=>[MODO[a[0].m]+": "+exName(a[0]),k,a.length]).sort((a,b)=>ordemEx(a[0],b[0])).map(([n,k,q])=>new Option(n+" ("+q+")",k)));
   sel.value=keep&&g.has(old)?old:[...g.keys()].pop(); // ao abrir, o feito por último
-  const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
+  const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=marcado(u);
   $("sumLimpa").append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
     const h=loadHist(),k=exKey(u);for(let i=h.length;i--;)if(exKey(h[i])===k)h.splice(i,1);
     if(aluno)saveHist();renderResumo(false);sel.focus();}));
@@ -958,10 +961,10 @@ function renderResumo(keep){
   if(!j)tile(solo?"Mais rápido que acertou":"Mais rápido sem erros",clean.length?Math.max(...clean.map(r=>r.b))+" BPM":"—",clean.length?(solo?"acertou ":"")+pl(clean.length,"vez","vezes")+(solo?" em ":" sem erros em ")+a.length:"ainda não houve");
   colA.append(tiles);
   if(p)colA.append(el("p","sumtxt","Do anterior para o último: "+diff(u,p)+". Desde o primeiro: "+diff(u,a[0])+"."));
-  if(solo);
-  else if(a.length>1){
+  if(a.length>1){
     const last=a.slice(-40), w=el("div","charts");
     if(j)w.append(chart(last,"Notas certas (%)",pct,100));
+    else if(solo)w.append(chart(last,"Acertos até cada vez (%)",(r,i)=>Math.round(100*last.slice(0,i+1).filter(x=>!x.e).length/(i+1)),100),chart(last,"Velocidade (BPM)",r=>r.b));
     else w.append(chart(last,"Velocidade alcançada (BPM)",r=>r.b),chart(last,"Erros por escala",r=>r.e));
     colA.append(w);
     if(a.length>40)colA.append(el("p","sumtxt","Os gráficos mostram as últimas 40 vezes."));
@@ -980,7 +983,7 @@ function renderResumo(keep){
   const tbd=el("tbody"), th=el("thead");th.append(hr);
   rows.reverse().slice(0,sumMax).forEach(([r,p])=>{
     const tr=el("tr");
-    [fmtD(r.t,1),MODO[r.m],exName(r),r.m==="solo"?acertou(r):r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
+    [fmtD(r.t,1),MODO[r.m],exName(r),marcado(r)?acertou(r):r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
     tbd.append(tr);
   });
   tb.append(th,tbd);tw.append(tb);box.append(tw);
@@ -1003,7 +1006,7 @@ function chart(a,title,f,top){ // linha de um exercício, uma marca por vez que 
     const r=svg.getBoundingClientRect(), i=Math.max(0,Math.min(a.length-1,Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(a.length-1)))), q=a[i];
     cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
     dots.forEach((d,k)=>{d.setAttribute("r",k===i?6:4);d.style.opacity=k===i?1:rest(k);});
-    tip.replaceChildren(el("b","",q.b===null?pct(q)+"% certas":q.b+" BPM, "+errTxt(q.e)),el("span","",fmtD(q.t,1)+" · escolhido: "+q.q+" BPM"));
+    tip.replaceChildren(el("b","",q.b===null?pct(q)+"% certas":q.b+" BPM, "+(marcado(q)?acertou(q).toLowerCase():errTxt(q.e))),el("span","",fmtD(q.t,1)+" · escolhido: "+q.q+" BPM"));
     tip.style.display="grid";
     const px=x(i)/W*r.width;tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,px-tip.offsetWidth/2))+"px";
   };
@@ -1383,7 +1386,7 @@ function criaGravacoes(o){
 /* ===== fim do bloco Gravações ===== */
 
 /* ---------- Ligação das gravações com este aplicativo ---------- */
-const recDesc=x=>({tit:exName(x).split(" · ")[0]+" ("+MODO[x.m]+")",det:exName(x).split(" · ").slice(1).join(" · "),txt:x.m==="solo"?acertou(x)+" (marcado pelo usuário), "+x.b+" BPM":x.m==="junto"?pct(x)+"% certas":errTxt(x.e)+", "+x.b+" BPM"});
+const recDesc=x=>({tit:exName(x).split(" · ")[0]+" ("+MODO[x.m]+")",det:exName(x).split(" · ").slice(1).join(" · "),txt:marcado(x)?acertou(x)+" (marcado pelo usuário), "+x.b+" BPM":x.m==="junto"?pct(x)+"% certas":errTxt(x.e)+", "+x.b+" BPM"});
 const recEx=c=>({tit:exName(c).split(" · ")[0],det:exName(c).split(" · ").slice(1).join(" · ")});
 const GV=criaGravacoes({
   app:"Keyboard Scale Academy",db:"keyScaleAcademy",loja:"gravacoes",chaveEntrada:"keyScaleAcademy.entradaEscolhida",
@@ -1776,8 +1779,8 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
-  semMidi:"Dá para ver, ouvir e tocar junto. Na Avaliação, você mesmo marca se acertou."
+  resultados:["Resultados","Cada escala tocada até o fim, no Estudo ou na Avaliação, fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
+  semMidi:"Dá para ver, ouvir e tocar junto. No fim do Estudo ou da Avaliação, você mesmo marca se acertou, e o resultado entra em Resultados. No Estudo, a pergunta aparece quando a escala foi tocada até o fim pelo menos uma vez."
 });
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
@@ -1821,7 +1824,8 @@ function prMark(){ // Estudo, sem a escala tocando: a bolinha em destaque é a n
 function prShow(){
   prMark();barraCic();
   if(evalMode){evShow();return;}
-  if(!midi.ok&&!espera()){prSay("");return;}
+  if(!playing&&ev.ask){pergunta();return;}
+  if(!midi.ok&&!espera()){prSay(!playing&&pr.res?pr.res.t:"",!playing&&pr.res?pr.res.c:"");return;}
   if(pre.on){prSay("Prepare-se: a escala começa depois do countdown.");return;}
   if(playing&&!espera()){prSay(pr.ok||pr.err?alongTxt():troca()==="off"?"Toque a nota marcada e depois em Próximo.":"Toque junto com a escala, na oitava que quiser.",pr.miss?"bad":pr.ok?"good":"");return;}
   const m=seq[pr.idx], nome=cur.nm[m%12];
@@ -2009,16 +2013,16 @@ function evOpen(){return playing&&ac.currentTime>=ev.start-.25;} // aceita a pri
 const evNada=()=>!pr.idx&&!pr.err&&!pr.laps.length; // nenhuma nota chegou
 function evMarca(ok){ // sem o MIDI, quem confere é o usuário
   if(!ev.ask)return;
-  histAdd("solo",exCtx(),{e:ok?0:1,c:ok?1:0,...(ev.medida||{ms:Math.round(evDur()*1000),b:bpmVal})});
+  histAdd(evalMode?"solo":"soloE",exCtx(),{e:ok?0:1,c:ok?1:0,...(ev.medida||{ms:Math.round(evDur()*1000),b:bpmVal})});
   pr.res={c:ok?"good":"bad",t:"Você marcou: "+(ok?"acertei":"errei")+"."+(aluno?" Ficou salvo em Resultados.":" Sem usuário, não fica salvo.")};ev.ask=0;prShow();
+}
+function pergunta(){ // sem o MIDI: tocou certo?
+  prSay("Tocou "+(ev.ask>1?"as "+ev.ask+" voltas certas?":"a escala certa?"));
+  [["Acertei",true],["Errei",false]].forEach(([t,ok])=>{const b=el("button","sbtn marca",t);b.onclick=()=>evMarca(ok);$("mmsg").append(b);});
 }
 function evShow(){
   if(!playing){
-    if(ev.ask){
-      prSay("Tocou "+(ev.ask>1?"as "+ev.ask+" voltas certas?":"a escala certa?"));
-      [["Acertei",true],["Errei",false]].forEach(([t,ok])=>{const b=el("button","sbtn marca",t);b.onclick=()=>evMarca(ok);$("mmsg").append(b);});
-      return;
-    }
+    if(ev.ask){pergunta();return;}
     if(pr.res)prSay(pr.res.t,pr.res.c);
     else prSay((MT.contagem()?"Clique em Iniciar. Depois do countdown de "+MT.contagem()+", toque a escala":"Clique em Iniciar e toque a escala")+(agudo()?" descendo":"")+", na oitava que quiser."+(midi.ok?"":" Sem o MIDI, você mesmo marca se acertou."));
     return;
