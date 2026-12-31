@@ -283,7 +283,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 d</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 e</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -354,7 +354,8 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 
 <script>
 var colorsReady=false, evalMode=false; // evalMode: modo Avaliação
-// tr: terça do modo (maior ou menor); car: semitons das notas características. A posição na lista é o que fica salvo: escala nova entra no fim
+// tr: terça do modo (maior ou menor); car: semitons das notas características. A posição na lista é o que fica salvo: escala nova entra no fim.
+// gp: grupo na lista; l: a letra de cada nota, contada a partir da tônica (0 = a mesma letra), para escrever E♭ e F♯ do jeito certo
 const SCALES=[
  {n:"Maior",i:[0,2,4,5,7,9,11,12],col:"#ff69b4"},
  {n:"Menor natural",i:[0,2,3,5,7,8,10,12],col:"#f28c28"},
@@ -371,7 +372,19 @@ const SCALES=[
  {n:"Lócrio",tr:"menor",car:[6],i:[0,1,3,5,6,8,10,12],off:11},
  {n:"Tons inteiros",i:[0,2,4,6,8,10,12],lab:{6:"♯4",8:"♯5"}},
  {n:"Cromática",i:[0,1,2,3,4,5,6,7,8,9,10,11,12]},
- {n:"Jônio",tr:"maior",car:[5,11],i:[0,2,4,5,7,9,11,12]}
+ {n:"Jônio",tr:"maior",car:[5,11],i:[0,2,4,5,7,9,11,12]},
+ {n:"Lídio dominante (nordestina)",gp:"Jazz e dominantes",i:[0,2,4,6,7,9,10,12],l:[0,1,2,3,4,5,6],lab:{6:"♯4"}},
+ {n:"Alterada",gp:"Jazz e dominantes",i:[0,1,3,4,6,8,10,12],l:[0,1,2,2,3,5,6],lab:{6:"♯4"}},
+ {n:"Diminuta tom-semitom",gp:"Jazz e dominantes",i:[0,2,3,5,6,8,9,11,12],l:[0,1,2,3,4,5,5,6]},
+ {n:"Diminuta semitom-tom",gp:"Jazz e dominantes",i:[0,1,3,4,6,7,9,10,12],l:[0,1,2,2,3,4,5,6],lab:{6:"♯4"}},
+ {n:"Frígio dominante",gp:"Jazz e dominantes",i:[0,1,4,5,7,8,10,12],l:[0,1,2,3,4,5,6]},
+ {n:"Menor melódica do jazz",gp:"Jazz e dominantes",i:[0,2,3,5,7,9,11,12],l:[0,1,2,3,4,5,6]},
+ {n:"Bebop dominante",gp:"Jazz e dominantes",i:[0,2,4,5,7,9,10,11,12],l:[0,1,2,3,4,5,6,6]},
+ {n:"Bebop maior",gp:"Jazz e dominantes",i:[0,2,4,5,7,8,9,11,12],l:[0,1,2,3,4,5,5,6]},
+ {n:"Maior harmônica",gp:"Outras cores",i:[0,2,4,5,7,8,11,12],l:[0,1,2,3,4,5,6]},
+ {n:"Menor húngara",gp:"Outras cores",i:[0,2,3,6,7,8,11,12],l:[0,1,2,3,4,5,6],lab:{6:"♯4"}},
+ {n:"Árabe (dupla harmônica)",gp:"Outras cores",i:[0,1,4,5,7,8,11,12],l:[0,1,2,3,4,5,6]},
+ {n:"Hirajoshi (japonesa)",gp:"Outras cores",i:[0,2,3,7,8,12],l:[0,1,2,4,5]}
 ];
 const SH=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
 const FL=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
@@ -381,11 +394,12 @@ const FLATROOTS=[1,3,5,8,10];
 const $=id=>document.getElementById(id);
 const scaleEl=$("scale"),keyEl=$("key"),bpmEl=$("bpm");
 { // os modos gregos ficam juntos, com o Jônio na frente
-  const op=SCALES.map((s,i)=>new Option(s.n,i)),g=document.createElement("optgroup"),modo=i=>!!SCALES[i].tr;
+  const op=SCALES.map((s,i)=>new Option(s.n,i)),g=document.createElement("optgroup"),modo=i=>!!SCALES[i].tr,jon=SCALES.findIndex(s=>s.n==="Jônio");
   g.label="Modos gregos · nota característica";
-  g.append(op[SCALES.length-1],...op.filter((_,i)=>modo(i)&&i<SCALES.length-1));
+  g.append(op[jon],...op.filter((_,i)=>modo(i)&&i!==jon));
   const k=SCALES.findIndex(s=>s.tr);
-  scaleEl.append(...op.slice(0,k),g,...op.filter((_,i)=>i>k&&!modo(i)));
+  const gps=[...new Set(SCALES.map(s=>s.gp).filter(Boolean))].map(n=>{const e=document.createElement("optgroup");e.label=n;e.append(...op.filter((_,i)=>SCALES[i].gp===n));return e;});
+  scaleEl.append(...op.slice(0,k),g,...op.filter((_,i)=>i>k&&!modo(i)&&!SCALES[i].gp),...gps);
 }
 function modosUI(){ // ao lado de cada modo: maior ou menor, o grau característico e a nota na tonalidade escolhida
   const key=+keyEl.value,nm=names(key);
@@ -466,8 +480,15 @@ function fitStart(root,n){
   st.value=Math.max(1,Math.min(want,mx)); // se a escala não cabe no teclado, desce; quando couber, volta à escolhida
   base=12*(+st.value+1);
 }
+// nomes das 12 notas; nas escalas com s.l, cada nota na sua letra. O que cairia em E♯, B♯, C♭, F♭ ou acidente dobrado fica com o nome comum
+function nomes(s,key){
+  const nm=names(key);if(!s.l)return nm;
+  const o=nm.slice(),NAT=[0,2,4,5,7,9,11],LT="CDEFGAB",t=LT.indexOf(nm[key][0]);
+  s.l.forEach((l,k)=>{const x=(t+l)%7,pc=(key+s.i[k])%12,a=(pc-NAT[x]+18)%12-6,n=LT[x]+(a>0?"♯":a<0?"♭":"");if(Math.abs(a)<2&&!["E♯","B♯","C♭","F♭"].includes(n))o[pc]=n;});
+  return o;
+}
 function build(){
-  const s=SCALES[+scaleEl.value], key=+keyEl.value, root=(key+(s.off||0))%12, nm=names(key), n=+$("oct").value;
+  const s=SCALES[+scaleEl.value], key=+keyEl.value, root=(key+(s.off||0))%12, nm=nomes(s,key), n=+$("oct").value;
   const kl=document.querySelector('label[for="key"]'); kl.textContent=s.off?"Tonalidade (começa em "+nm[root]+")":"Tonalidade"; kl.title=kl.textContent;
   modosUI();fitStart(root,n); const eb=base;
   const up=span(s.i,n).map(x=>eb+root+x).filter(m=>m<=KMAX);
@@ -1663,7 +1684,7 @@ criaAjuda({
       ["Estudo, com Iniciar","O aplicativo toca a escala na velocidade escolhida, e você pode tocar junto. Ele conta as notas certas e os erros. No Metrônomo, em Avançar nota a cada, você escolhe quanto dura cada nota ou faz a escala esperar por você."],
       ["Avaliação","Só o click toca, e a tela não mostra a próxima nota. No fim, mostra os erros e a velocidade que você alcançou. No Metrônomo, em Avançar nota a cada, você escolhe entre tocar livre (AUTO) ou nota por nota."]]],
     ["Escolha da escala",[
-      ["Escala","Nos modos gregos, o nome traz se o modo é maior ou menor e a nota característica, na tonalidade escolhida."],
+      ["Escala","As escalas estão em grupos: as básicas, os modos gregos, as de jazz e para acordes dominantes, e outras cores. Nos modos gregos, o nome traz se o modo é maior ou menor e a nota característica, na tonalidade escolhida."],
       ["Tonalidade","A nota em que a escala começa."],
       ["Sentido","Ascendente, descendente ou os dois."],
       ["Oitavas do exercício","O tamanho da escala, de 1 a 4 oitavas."]]],
