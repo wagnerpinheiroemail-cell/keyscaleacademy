@@ -96,6 +96,16 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .grid{grid-template-columns:1fr 1.35fr 1fr 1.1fr repeat(3,1fr) 1.2fr}
 @media(max-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.head{flex-wrap:wrap}.head h1{flex:1}.usr{order:3;flex:1 0 100%}.usr select{flex:1}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.cshow{grid-column:span 2}}
+/* largura de cada lista: a do valor mais longo ou, se for mais largo, a do rótulo que fica acima */
+/* no celular os campos dividem a linha em três, para o teclado caber na tela */
+.grid>div:has(#scale){min-width:0}
+@media(min-width:701px){
+.grid{display:flex;flex-wrap:wrap}
+.grid>div{flex:none;max-width:100%}
+.grid select{width:auto;min-width:100%;max-width:100%}
+}
+#sumFilter select{width:auto;max-width:100%}
+.usr select,.head .usr select{flex:0 1 auto;width:auto;max-width:200px}
 .mhelp input[type=text]{width:100%;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
 .mhelp [hidden]{display:none}
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
@@ -181,7 +191,7 @@ select:disabled{opacity:.5}
 .gv-dlg button:disabled{opacity:.5;cursor:default}
 .gv-dlg button.pri{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
 .gv-dlg button.del{background:#c23434;border-color:#c23434;color:#fff}
-.gv-dlg input,.gv-dlg select{flex:1;width:auto;min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:16px;font-weight:400}
+.gv-dlg select{max-width:100%}.gv-dlg input{flex:1}.gv-dlg input,.gv-dlg select{width:auto;min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:16px;font-weight:400}
 .gv-btn:focus-visible{position:relative;z-index:1}
 .gv-btn:focus-visible,.gv-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .gv-row{display:flex;gap:6px}
@@ -234,7 +244,7 @@ select:disabled{opacity:.5}
 .mt-n{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);overflow:hidden}
 .mt-n button{width:40px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mt-n input{width:54px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:800;text-align:center;-moz-appearance:textfield;appearance:textfield}
-.mt-n select{width:134px;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
+.mt-n select{width:auto;margin:0;padding:0 10px;border:0;border-radius:9px;background:var(--gv-bg);color:inherit;font:inherit;font-size:17px;font-weight:800}
 .mt-n input::-webkit-outer-spin-button,.mt-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mt-n :disabled{opacity:.45;cursor:default}
 .mt-s{cursor:pointer}.mt-s input{flex:none;width:24px;height:24px;margin:0 8px 0 0;accent-color:var(--gv-pri)}
@@ -283,7 +293,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 e</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 g</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -489,7 +499,7 @@ function nomes(s,key){
 }
 function build(){
   const s=SCALES[+scaleEl.value], key=+keyEl.value, root=(key+(s.off||0))%12, nm=nomes(s,key), n=+$("oct").value;
-  const kl=document.querySelector('label[for="key"]'); kl.textContent=s.off?"Tonalidade (começa em "+nm[root]+")":"Tonalidade"; kl.title=kl.textContent;
+  const kl=document.querySelector('label[for="scale"]'); kl.textContent=s.off?"Escala (começa em "+nm[root]+")":"Escala"; kl.title=kl.textContent;
   modosUI();fitStart(root,n); const eb=base;
   const up=span(s.i,n).map(x=>eb+root+x).filter(m=>m<=KMAX);
   const down=span(s.d||s.i,n).map(x=>eb+root+x).filter(m=>m<=KMAX).reverse(), dir=$("dir").value;
