@@ -305,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 o</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 p</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -897,7 +897,7 @@ function limpaEx(n,apaga){
   ini();return d;
 }
 const romano=g=>g.replace(/[1-7]/,n=>["I","II","III","IV","V","VI","VII"][n-1]); // ♭3 -> ♭III
-// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
+// Uma linha por modo, que abre e mostra os tons dela, na ordem Dó, Dó♯, Ré... r: {id,nome,ok,bad,tons:{tom:[ok,bad]},gm:{'tom.grau':[ok,bad]}}
 // o: {tom(chave), cols:[[grau,nome]], tit, rot, sem}. Cada tom traz os graus lado a lado: o número é o de acertos, e a cor segue o percentual do grau. sem: a linha com o que ficou sem tom
 // "Praticar mais": até 3 graus e 3 tons com menos de 80% e pelo menos MIN_COR respostas. Em gm, a chave sem tom ('.grau') é de quando ele não era guardado
 const MIN_COR=5;   // com menos respostas que isso, o grau fica em cinza e nada entra em "Praticar mais": um erro só pesaria demais
@@ -918,7 +918,7 @@ function linhaTons(r,o,cels){
   const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
   return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}</td>${cels(r)}</tr>`
     +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
-    +l.map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
+    +l.slice().sort((a,b)=>a.t-b.t).map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
     +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto)):'');
 }
 const somaG=(a,b)=>{Object.entries(b||{}).forEach(([g,v])=>{const x=a[g]||(a[g]=[0,0]);x[0]+=v[0];x[1]+=v[1];});return a;};
@@ -970,7 +970,7 @@ function renderResumo(keep){
     const m=new Map();l.forEach(r=>{const id=r.m+"|"+r.s,x=m.get(id)||{id,nome:MODO[r.m]+", "+r.s,s:SCALES.find(s=>s.n===r.s)||{},ok:0,bad:0,tons:{},gm:{}},e=r.e?1:0;x[e?"bad":"ok"]++;somaG(x.tons,{[r.k]:e?[0,1]:[1,0]});Object.entries(r.gn||{}).forEach(([g,v])=>somaG(x.gm,{[r.k+'.'+g]:v}));m.set(id,x);});
     const cel=x=>`<td>${x.ok+x.bad}</td><td>${x.ok}</td><td>${porCento(x.ok,x.bad)}%</td>`,ord=Object.keys(MODO),w=el("div","tw");
     w.innerHTML=`<table class="tomt"><thead><tr><th scope="col">Modo e escala</th><th scope="col">Vezes</th><th scope="col">Sem erros</th><th scope="col">Percentual</th></tr></thead><tbody>${[...m.values()].sort((a,b)=>ord.indexOf(a.id.split("|")[0])-ord.indexOf(b.id.split("|")[0])||b.ok+b.bad-a.ok-a.bad).map(r=>linhaTons(r,{tom:t=>keyEl.options[t].text,cols:[...new Set([...(r.s.i||[]),...(r.s.d||[])].map(x=>x%12))].sort((a,b)=>a-b).map(x=>[x,romano(r.s.lab&&r.s.lab[x]||IV[x])]),tit:"Tonalidade",rot:"as tonalidades"},cel)).join("")}</tbody></table>`;
-    colB.append(el("h3","","Por modo e tonalidade"),el("p","sumtxt","Toque em uma linha para ver as tonalidades, da que mais precisa de treino à melhor. O percentual é de escalas tocadas sem erros. Em cada grau, o número é o de vezes que a nota saiu sem erro, e a cor segue o percentual dela: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza."),w);
+    colB.append(el("h3","","Por modo e tonalidade"),el("p","sumtxt","Toque em uma linha para ver as tonalidades. O percentual é de escalas tocadas sem erros. Em cada grau, o número é o de vezes que a nota saiu sem erro, e a cor segue o percentual dela: verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza."),w);
   }
   const days=new Set(l.map(r=>new Date(r.t).toDateString())).size;
   box.append(el("h3","","Todos os exercícios"),el("p","sumtxt",pl(l.length,"exercício","exercícios")+" em "+pl(days,"dia","dias")+"."));
