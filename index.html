@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Key Scale Academy</title>
+<title>Keyboard Scale Academy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{
@@ -156,7 +156,7 @@ select:disabled{opacity:.5}
 @media(max-width:480px){.mbtn span{display:none}.mbtn::after{content:"MIDI"}.head .ib{width:36px;height:36px}.mbtn{height:36px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--gv-bg:var(--bg);--gv-card:var(--panel);--gv-ink:var(--text);--gv-mute:var(--muted);--gv-line:var(--line);--gv-pri:var(--accent);--gv-pri-ink:var(--accent-ink);--gv-foco:var(--mark)}
-/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. ===== */
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. ===== */
 .gv-par{flex:none;display:flex}
 .gv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;margin:0;padding:0 13px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
 .gv-btn:first-child{border-radius:10px 0 0 10px}
@@ -196,7 +196,7 @@ select:disabled{opacity:.5}
 .gv-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (max-width:480px){.gv-row{flex-wrap:wrap}.gv-row input{flex-basis:100%}.gv-ini{flex:1}}
 /* ===== fim do bloco Gravações ===== */
-/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
 .lt-par{flex:none;display:flex;height:40px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-bg);color:var(--gv-ink);font-size:15px;font-weight:600;line-height:1;white-space:nowrap}
 .lt-par .lt-op{display:flex;flex-direction:row;align-items:center;gap:7px;margin:0;padding:0 11px;color:inherit;font:inherit;cursor:pointer}
 .lt-par .lt-op input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--gv-pri)}
@@ -218,7 +218,7 @@ select:disabled{opacity:.5}
 .lt-vazio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;color:var(--gv-mute);font-size:14px}
 @media (max-width:480px){.lt-par{font-size:14px}.lt-par .lt-op{padding:0 9px;gap:6px}.lt-par .lt-btn{padding:0 10px}.lt-res{flex-basis:100%;order:3}}
 /* ===== fim do bloco Timeline ===== */
-/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-* e o formato .lt-par. Mude nos três juntos. ===== */
 .lt-par .mt-btn{display:flex;align-items:center;gap:7px;border-left:0;border-radius:9px}
 .lt-par.mt.som{border-color:var(--gv-pri);box-shadow:inset 0 0 0 1px var(--gv-pri)}
 .mt-btn b{min-width:3ch;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
@@ -240,7 +240,7 @@ select:disabled{opacity:.5}
 .mt-num[hidden]{display:none}
 .mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
 /* ===== fim do bloco Metrônomo ===== */
-/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
 button.aj-bt{flex:none;box-sizing:border-box;display:inline-grid;place-items:center;width:34px;height:34px;min-width:0;margin:0;padding:0;border:1px solid var(--gv-line);border-radius:50%;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
 button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .aj-dlg{margin:auto;box-sizing:border-box;width:min(760px,96vw);max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;padding:0 18px 18px;border:1px solid var(--gv-line);border-radius:14px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.5;text-align:left}
@@ -281,7 +281,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Key Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v30/12 s</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -412,7 +412,7 @@ for(let m=KMIN;m<=KMAX;m++){
 }
 function flash(m,ms){const k=keys[m];if(!k)return;k.classList.add("on");setTimeout(()=>k.classList.remove("on"),ms);}
 
-/* ---------- Som (mesmo timbre do KeyChordAcademy) ---------- */
+/* ---------- Som (mesmo timbre do Keyboard Chord Academy) ---------- */
 let ac=null, master=null, clkBus=null, muted=false; // o botão de som só cala as notas (master); o click tem a sua própria saída (clkBus)
 function ensure(){
   if(!ac){
@@ -683,7 +683,7 @@ function tmStop(){if(!tT0)return;tAcc+=performance.now()-tT0;tT0=0;clearInterval
 $("tmr").onclick=()=>{tAcc=0;if(tT0)tT0=performance.now();tmShow();tmSave();};
 tmShow();
 /* ---------- Usuários (no código e nas chaves salvas, "aluno") ----------
-   Cadastro só deste aplicativo, independente do Harmony Academy e do Key Chord Academy:
+   Cadastro só deste aplicativo, independente do Keyboard Harmony Academy e do Keyboard Chord Academy:
    {lista:[{id,nome}],atual:id}. O id vazio é "Sem usuário": nada é salvo, só fica na memória até fechar a página.
    O que foi salvo com o id vazio em versões antigas continua no aparelho e pode ser trazido para um usuário novo (antigos, levaAntigos). */
 const ALUNOS_KEY="keyScaleAcademy.alunos";
@@ -708,8 +708,8 @@ function openAluno(del){
   const n=$("alName");
   $("alunoDlg").dataset.del=del?aluno:"";
   $("alTitle").textContent=del?"Remover "+alunoNome()+"?":"Criar usuário";
-  $("alText").textContent=del?"O usuário, o histórico e as gravações dele serão apagados só do Key Scale Academy, neste aparelho. Os outros aplicativos não mudam. Não dá para desfazer."
-    :"A partir de agora, os resultados e as gravações ficam salvos neste usuário, só no Key Scale Academy e neste aparelho.";
+  $("alText").textContent=del?"O usuário, o histórico e as gravações dele serão apagados só do Keyboard Scale Academy, neste aparelho. Os outros aplicativos não mudam. Não dá para desfazer."
+    :"A partir de agora, os resultados e as gravações ficam salvos neste usuário, só no Keyboard Scale Academy e neste aparelho.";
   ofereceAntigos(!del);
   n.hidden=del;n.value="";
   $("alOk").textContent=del?"Remover":"Criar";$("alOk").classList.toggle("del",del);
@@ -883,7 +883,7 @@ window.addEventListener("storage",e=>{ // mudança feita em outra aba
 aluno=loadAlunos();renderAlunos();
 if(!aluno){tAcc=0;tmShow();} // sem usuário, o tempo da sessão também começa do zero
 
-/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Gravações: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    "Gravar" abre direto a nova gravação, que pede o nome e a entrada; "Gravações" abre o histórico, com "Nova gravação" dentro.
    "Começar a gravar" grava na hora, até o botão Gravar (que vira "Parar gravação") ser tocado ou o exercício chegar ao fim (fimExercicio). O MIDI traz só as notas: o som vem de uma entrada de áudio, o teclado pelo USB ou o microfone.
    Fica no IndexedDB do aplicativo: {v:2,id,aluno,t,dur (ms),mime,blob,nome,tit,det,res:[{tit,det,txt}],entrada}. nome vazio = automático.
@@ -1234,14 +1234,14 @@ function criaGravacoes(o){
 const recDesc=x=>({tit:exName(x).split(" · ")[0]+" ("+MODO[x.m]+")",det:exName(x).split(" · ").slice(1).join(" · "),txt:x.m==="solo"?acertou(x)+" (marcado pelo usuário), "+x.b+" BPM":x.m==="junto"?pct(x)+"% certas":errTxt(x.e)+", "+x.b+" BPM"});
 const recEx=c=>({tit:exName(c).split(" · ")[0],det:exName(c).split(" · ").slice(1).join(" · ")});
 const GV=criaGravacoes({
-  app:"Key Scale Academy",db:"keyScaleAcademy",loja:"gravacoes",chaveEntrada:"keyScaleAcademy.entradaEscolhida",
+  app:"Keyboard Scale Academy",db:"keyScaleAcademy",loja:"gravacoes",chaveEntrada:"keyScaleAcademy.entradaEscolhida",
   antesDe:$("fimb"),aluno:()=>aluno,nomeAluno:id=>(alunos.find(a=>a.id===id)||{nome:""}).nome,
   exercicio:()=>recEx(exCtx()),
   parcial:()=>!evalMode&&playing&&pr.ctx&&pr.ok&&pr.ok+pr.err>=pr.ctx.n?recDesc({...pr.ctx,m:"junto",e:pr.err,c:pr.ok}):null, // tocando junto: o resultado só sai ao parar
   antiga:r=>({...recEx(r.ctx),res:r.res.map(recDesc),dur:r.dur,entrada:r.entrada})
 });
 
-/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Timeline: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    Mostra os marcadores de tempo do exercício e onde cada nota caiu. Só funciona com a caixa "Ativar timeline" marcada:
    desmarcada (o padrão), nada é registrado nem desenhado. Marcada, tudo é guardado mesmo com o painel fechado, até começar outro exercício.
    Dois tipos de exercício:
@@ -1507,7 +1507,7 @@ function criaTimeline(o){
   return api;
 }
 /* ===== fim do bloco Timeline ===== */
-/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Metrônomo: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    O botão recolhe e expande o quadro, que sempre começa recolhido. o = {bpm(): velocidade em uso, som: a caixa "Som ativado"}.
    compasso(): cliques por compasso, de 1 a 12; o primeiro de cada compasso soa mais agudo e mais forte (com 1, todos soam iguais).
    contagem(): cliques do countdown, de 0 (OFF) a 16; numero(n): mostra o número grande no meio da tela; 0 esconde.
@@ -1544,7 +1544,7 @@ function criaMetronomo(o){
   return {mostra,ciclos:()=>+q(o.ciclos).value||0,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
-/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Key Scale e Key Chord). Mude nos três juntos. =====
+/* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    O que muda de um aplicativo para outro vem em "o":
    app; depoisDe: o botão "?" fica à direita deste elemento; objetivo: [parágrafos]; faz: [itens]; passos: [itens];
    funcoes: [[título, [[nome, texto], ...]], ...]; troca: o campo do Metrônomo que só este aplicativo tem, [nome, texto] ou null; extras: outros campos do Metrônomo só dele;
@@ -1594,7 +1594,7 @@ function criaAjuda(o){
 }
 /* ===== fim do bloco Ajuda ===== */
 criaAjuda({
-  app:"Key Scale Academy",depoisDe:$("sumBtn"),
+  app:"Keyboard Scale Academy",depoisDe:$("sumBtn"),
   objetivo:["Ajudar você a aprender as escalas em todos os tons: quais notas têm, com que dedos tocar e como ganhar velocidade sem perder a precisão."],
   faz:["Ver e ouvir 16 escalas em qualquer tom, dos modos gregos às pentatônicas, blues, tons inteiros e cromática.",
     "Consultar as notas, os intervalos e a digitação de cada mão.",
