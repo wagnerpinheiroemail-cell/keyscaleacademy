@@ -104,6 +104,7 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .grid>div{flex:none;max-width:100%}
 .grid select{width:auto;min-width:100%;max-width:100%}
 }
+.limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
 #sumFilter select{width:auto;max-width:100%}
 .usr select,.head .usr select{flex:0 1 auto;width:auto;max-width:200px}
 .mhelp input[type=text]{width:100%;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
@@ -293,7 +294,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 g</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 h</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -873,6 +874,14 @@ function diff(r,p){ // comparação em palavras
   const e=r.e-p.e,b=r.b-p.b;
   return [e?pl(Math.abs(e),"erro","erros")+(e<0?" a menos":" a mais"):"mesmos erros",b?Math.abs(b)+" BPM "+(b>0?"mais rápido":"mais lento"):"mesmo BPM"].join(", ");
 }
+// "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
+function limpaEx(n,apaga){
+  const d=document.createElement('div');d.className='limpar';
+  const bt=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='sbtn'+c;b.textContent=t;b.addEventListener('click',f);return b;};
+  const ini=()=>d.replaceChildren(bt('Limpar este exercício','',pede));
+  const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
+  ini();return d;
+}
 let sumMax=50;
 function renderResumo(keep){
   const l=loadHist(), box=$("sumBody"), sel=$("sumEx"), old=sel.value;
@@ -890,6 +899,9 @@ function renderResumo(keep){
   sel.replaceChildren(...[...g].reverse().map(([k,a])=>new Option(MODO[a[0].m]+": "+exName(a[0])+" ("+a.length+")",k)));
   if(keep&&g.has(old))sel.value=old;
   const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
+  box.append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
+    const h=loadHist(),k=exKey(u);for(let i=h.length;i--;)if(exKey(h[i])===k)h.splice(i,1);
+    if(aluno)saveHist();renderResumo(false);sel.focus();}));
   const tiles=el("div","tiles"), tile=(t,v,n)=>{const e=el("div","tile");e.append(el("span","",t),el("b","",v),el("small","",n));tiles.append(e);};
   const val=r=>solo?acertou(r):j?pct(r)+"% certas":r.b+" BPM", sub=r=>(solo?r.b+" BPM":r.e?pl(r.e,"erro","erros"):"sem erros")+" · "+fmtD(r.t);
   tile("Primeiro",val(a[0]),sub(a[0]));
@@ -1710,7 +1722,7 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício para ver a evolução e comparar com a vez anterior."],
+  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício para ver a evolução e comparar com a vez anterior. Limpar este exercício apaga só os resultados do que está escolhido."],
   semMidi:"Dá para ver, ouvir e tocar junto. Na Avaliação, você mesmo marca se acertou."
 });
 
