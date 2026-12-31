@@ -305,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 i</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 j</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -923,8 +923,8 @@ function renderResumo(keep){
   if(!l.length){box.append(el("p","sumtxt",(aluno?"Ainda não há exercícios salvos. ":"Ainda não há exercícios. ")+"Toque uma escala até o fim com o teclado MIDI, ou faça a Avaliação sem ele e marque se acertou: o resultado aparece aqui."));return;}
   const g=new Map(); // exercício -> resultados, com o mais recente primeiro na lista
   l.forEach(r=>{const k=exKey(r),a=g.get(k)||[];g.delete(k);a.push(r);g.set(k,a);});
-  sel.replaceChildren(...[...g].reverse().map(([k,a])=>new Option(MODO[a[0].m]+": "+exName(a[0])+" ("+a.length+")",k)));
-  if(keep&&g.has(old))sel.value=old;
+  sel.replaceChildren(...[...g].map(([k,a])=>[MODO[a[0].m]+": "+exName(a[0]),k,a.length]).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR",{numeric:true})).map(([n,k,q])=>new Option(n+" ("+q+")",k))); // em ordem alfabética
+  sel.value=keep&&g.has(old)?old:[...g.keys()].pop(); // ao abrir, o feito por último
   const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
   $("sumLimpa").append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
     const h=loadHist(),k=exKey(u);for(let i=h.length;i--;)if(exKey(h[i])===k)h.splice(i,1);
