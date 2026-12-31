@@ -283,7 +283,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 b</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 c</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -326,10 +326,10 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
   <div class="kbwrap" id="kbwrap"><div class="kb" id="kb" role="group" aria-label="Teclado"></div></div>
 </main>
 <div class="mt-pan" id="mtPan" role="group" aria-label="Metrônomo" hidden>
-  <div class="mt-l"><label for="bpm">BPM<small>também é a velocidade da escala</small></label><div class="mt-n"><button type="button" id="bpmMenos" aria-label="Diminuir 5 BPM">−</button><input type="number" id="bpm" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="20" max="240" step="1" value="90"><button type="button" id="bpmMais" aria-label="Aumentar 5 BPM">+</button></div></div>
+  <div class="mt-l"><label for="bpm">BPM<small>cliques por minuto, de 20 a 960</small></label><div class="mt-n"><button type="button" id="bpmMenos" aria-label="Diminuir o BPM">−</button><input type="number" id="bpm" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="20" max="960" step="1" value="360"><button type="button" id="bpmMais" aria-label="Aumentar o BPM">+</button></div></div>
   <div class="mt-l"><label for="comp">Cliques por compasso</label><div class="mt-n"><button type="button" id="compMenos" aria-label="Menos cliques por compasso">−</button><input type="number" id="comp" inputmode="numeric" enterkeyhint="done" autocomplete="off" min="1" max="12" step="1" value="4"><button type="button" id="compMais" aria-label="Mais cliques por compasso">+</button></div></div>
   <div class="mt-l"><label for="cont">Countdown<small>cliques antes de começar</small></label><div class="mt-n"><select id="cont" autocomplete="off"><option value="0">OFF</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></div></div>
-  <div class="mt-l" id="trcL"><label for="trc">Avançar nota a cada<small id="trcN"></small></label><div class="mt-n"><select id="trc" autocomplete="off"><option value="off">OFF</option><option value="auto">AUTO</option><option value="q" selected>¼</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></div></div>
+  <div class="mt-l" id="trcL"><label for="trc">Avançar nota a cada<small id="trcN"></small></label><div class="mt-n"><select id="trc" autocomplete="off"><option value="off">OFF</option><option value="auto">AUTO</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></div></div>
   <div class="mt-l"><label for="cicl">Ciclos<small>quantas vezes a escala se repete</small></label><div class="mt-n"><select id="cicl" autocomplete="off"><option value="0" selected>Sem parar</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option><option value="100">100</option></select></div><input type="checkbox" id="loop" checked hidden></div>
   <label class="mt-l mt-s"><span>Som ativado</span><input type="checkbox" id="clk" autocomplete="off"></label>
 </div>
@@ -455,7 +455,7 @@ $("snd").onclick=()=>{
 };
 
 /* ---------- Escala ---------- */
-let bpmVal=90; // velocidade em uso
+let bpmVal=360; // velocidade em uso
 let want=3; // oitava inicial escolhida
 let cur=null, seq=[], idx=0, timer=null, playing=false;
 const names=root=>FLATROOTS.includes(root)?FL:SH;
@@ -554,8 +554,10 @@ function preStart(){
   const n=MT.contagem();if(!n){comeca();return;}
   clearInterval(pre.timer);Object.assign(pre,{on:true,n,next:ac.currentTime+.15,q:[],timer:setInterval(preTick,25)});preTick();
 }
+// acima de 240 BPM, a contagem anda quatro vezes mais devagar que os cliques, para dar tempo de se preparar
+const contBeat=()=>60/bpmVal*(bpmVal>240?4:1);
 function preTick(){
-  const beat=60/bpmVal;
+  const beat=contBeat();
   if(pre.n&&pre.next<ac.currentTime-.5)pre.next=ac.currentTime+.05; // a página ficou parada
   while(pre.n&&pre.next<ac.currentTime+.12){
     if(clk.estudo)click(pre.next,forte(-pre.n));
@@ -575,14 +577,15 @@ function barraCic(){
   else if(N){n=N*L;x=!midi.ok&&evNada()?Math.floor(Math.max(0,ac.currentTime-ev.start)/evDur()*L):pr.laps.length*L+pr.idx;}   // sem o MIDI, conta o tempo da escala
   c.hidden=!N;c.firstChild.style.width=n?Math.min(100,x/n*100)+"%":"0";
 }
-/* "Avançar nota a cada", no Metrônomo, só no Estudo. "q": quatro notas por clique; 1 a 20: cliques que cada nota dura;
+/* "Avançar nota a cada", no Metrônomo, só no Estudo. 1 a 20: cliques que cada nota dura;
    "off": a nota muda pelo botão Próximo; "auto": o aplicativo não toca a escala, cada nota espera a certa */
-const troca=()=>{const v=$("trc").value;return v==="off"||v==="auto"||v==="q"?v:+v;};
+const troca=()=>{const v=$("trc").value;return v==="off"||v==="auto"?v:+v;};
+const rapida=()=>troca()*60/bpmVal<.3; // notas curtas: ao tocar junto, valem também as vizinhas (OFF e AUTO dão falso)
 const espera=()=>!evalMode&&playing&&troca()==="auto";
 let sub=0,notaT=0,livN=0; // sub: cliques que a nota da vez já durou; notaT: quando ela começou; livN: cliques em OFF e AUTO
 function trocaUI(){
-  const v=troca(),n=v==="q"?.25:v,s=typeof n==="number"?" ("+(n*60/bpmVal).toFixed(n<1?2:1).replace(".",",")+" s)":"";
-  $("trcN").textContent=v==="off"?"só muda quando você toca em Próximo":v==="auto"?"muda quando você acerta":v==="q"?"de clique: 4 notas em cada um"+s:(v===1?"clique":"cliques")+" do metrônomo"+s;
+  const v=troca(),n=v*60/bpmVal,s=" ("+n.toFixed(n<1?2:1).replace(".",",")+" s)";
+  $("trcN").textContent=v==="off"?"só muda quando você toca em Próximo":v==="auto"?"muda quando você acerta":(v===1?"clique":"cliques")+" do metrônomo"+s;
   $("trcL").hidden=evalMode;$("prox").hidden=!(playing&&!evalMode&&v==="off");
 }
 function comeca(){
@@ -618,14 +621,14 @@ $("prox").onclick=proxima;
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&!$("prox").hidden&&!document.querySelector("dialog[open]")&&!["INPUT","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();proxima();}});
 function step(){
   if(!playing)return;
-  const v=troca(),q=v==="q",beat=60/bpmVal/(q?4:1),off=desvio();
-  if(clk.estudo&&tlN%4===0)click(ac.currentTime+.02+off,forte(tlN/4)); // em "q", junto com a primeira das 4 notas do tempo
+  const v=troca(),q=rapida(),beat=60/bpmVal,off=desvio();
+  if(clk.estudo)click(ac.currentTime+.02+off,forte(tlN));
   const t=performance.now()+(.02+off)*1000+tlAtraso();
-  if(!sub){const m=seq[idx];TL.marca({t,iv:beat*1000,rot:cur.nm[m%12],pcs:[m%12],forte:tlN%4===0});notaVez(q?beat*3:beat*v*.9,off);if(q)flash(m,Math.max(40,beat*800));}
+  if(!sub){const m=seq[idx];TL.marca({t,iv:beat*1000,rot:cur.nm[m%12],pcs:[m%12],forte:v>1||forte(tlN)});notaVez(beat*v*(q?3:.9),off);if(q)flash(m,Math.max(40,beat*v*800));}
   else TL.marca({t,iv:beat*1000,forte:false});
-  tlN+=q?1:4;due+=beat*1000;
+  tlN++;due+=beat*1000;
   const wait=Math.max(0,due-performance.now());
-  if(++sub>=(q?1:v)){sub=0;if(viraVolta()){timer=setTimeout(fim,wait);return;}}
+  if(++sub>=v){sub=0;if(viraVolta()){timer=setTimeout(fim,wait);return;}}
   timer=setTimeout(step,wait);
 }
 const goTxt=()=>"Iniciar";
@@ -655,7 +658,7 @@ function bpmSet(v){bpmVal=Math.max(+bpmEl.min,Math.min(+bpmEl.max,Math.round(v))
 bpmEl.addEventListener("input",()=>{const v=bpmEl.valueAsNumber;if(Number.isInteger(v)&&v>=+bpmEl.min&&v<=+bpmEl.max){bpmVal=v;trocaUI();MT.mostra();}});
 bpmEl.addEventListener("change",()=>{const v=bpmEl.valueAsNumber;bpmSet(Number.isFinite(v)?v:bpmVal);});
 bpmEl.addEventListener("focus",()=>bpmEl.select());
-[["bpmMenos",-5],["bpmMais",5]].forEach(([id,d])=>$(id).onclick=()=>{bpmSet(bpmVal+d);cfgSave();});
+[["bpmMenos",-5],["bpmMais",5]].forEach(([id,d])=>$(id).onclick=()=>{bpmSet(bpmVal+d*(bpmVal+d>240?4:1)); /* acima de 240, de 20 em 20 */cfgSave();});
 function layoutKb(){kb.style.width=(100*totalW/(7*(+$("vis").value)))+"%";drawDots();scrollToStart(false);}
 function scrollToStart(smooth){
   const w=$("kbwrap"), k=ww/100*kb.clientWidth; let left=(W0+(+$("start").value-1)*7)*k;
@@ -668,10 +671,11 @@ $("vis").addEventListener("change",layoutKb);
 const CFG=["scale","key","show","start","oct","vis","bpm","dir","comp","cont","trc","cicl"];
 // Ciclos: 0 = sem parar. $("loop"), escondido, diz se há mais de uma volta
 const ciclos=()=>MT?MT.ciclos():parseInt($("cicl").value)||0,ciclUI=()=>{$("loop").checked=ciclos()!==1;};
-function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=k==="start"?String(want):e.type==="checkbox"?e.checked:e.value;});localStorage.setItem("ksa-cfg",JSON.stringify(o));}catch(e){}}
+function cfgSave(){try{const o={};CFG.forEach(k=>{const e=$(k);o[k]=k==="start"?String(want):e.type==="checkbox"?e.checked:e.value;});o.np=1;localStorage.setItem("ksa-cfg",JSON.stringify(o));}catch(e){}}
 function cfgLoad(){
   let o=null;try{o=JSON.parse(localStorage.getItem("ksa-cfg"));}catch(e){}
   if(o&&o.back===false&&!o.dir)o.dir="asc"; // salvo quando havia "Subir e descer"
+  if(o&&!o.np&&(!o.trc||o.trc==="q")){o.trc="1";if(+o.bpm)o.bpm=Math.min(960,o.bpm*4);} // salvo quando a escala andava quatro notas por clique: a velocidade fica a mesma
   if(o&&o.loop===false&&!("cicl" in o))o.cicl="1"; // salvo quando havia a caixa "Repetir"
   if(o&&typeof o==="object")CFG.forEach(k=>{
     const e=$(k),v=o[k];
@@ -791,11 +795,15 @@ function removeAluno(id){
 
 /* ---------- Histórico: um registro por escala terminada ----------
    {v:1, alunos:{id:[{t:data, m:modo ("aval", "estudo", "junto" ou "solo", a Avaliação sem MIDI marcada pelo usuário), s:escala, k:tonalidade, o:oitavas, d:sentido (0 ascendente, 1 ambos, 2 descendente),
-   e:erros, c:notas certas, ms:duração, b:BPM alcançado (null em "junto"), q:BPM escolhido}]}} */
+   e:erros, c:notas certas, ms:duração, b:BPM alcançado (null em "junto"), q:BPM escolhido}]}, u:1 = BPM em notas por minuto; sem u, eram 4 notas por BPM} */
 const HIST_KEY="keyScaleAcademy.historico", HIST_MAX=3000;
-let hist={v:1,alunos:{}}, histFail=false, histMem=[]; // histMem: sem usuário, só até fechar a página
+let hist={v:1,u:1,alunos:{}}, histFail=false, histMem=[]; // histMem: sem usuário, só até fechar a página
 function loadHist(){
-  if(!histFail)try{const d=JSON.parse(localStorage.getItem(HIST_KEY));hist=d&&d.v===1&&d.alunos&&typeof d.alunos==="object"?d:{v:1,alunos:{}};}catch(e){}
+  if(!histFail)try{const d=JSON.parse(localStorage.getItem(HIST_KEY));hist=d&&d.v===1&&d.alunos&&typeof d.alunos==="object"?d:{v:1,u:1,alunos:{}};}catch(e){}
+  if(hist.u!==1){ // resultados antigos: uma vez só, passam para a conta de hoje
+    for(const l of Object.values(hist.alunos))if(Array.isArray(l))l.forEach(x=>{if(x.b)x.b*=4;if(x.q)x.q*=4;});
+    hist.u=1;saveHist();
+  }
   if(!aluno)return histMem;
   return Array.isArray(hist.alunos[aluno])?hist.alunos[aluno]:(hist.alunos[aluno]=[]);
 }
@@ -1665,18 +1673,19 @@ criaAjuda({
       ["Alto-falante","Liga ou desliga o som das notas."]]],
     ["Tempo praticado",[
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
-  troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. Em ¼, a escala anda quatro notas por clique. De 1 a 20, é quantos cliques dura cada nota."],
+  fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. No Estudo, isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
+  troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota."],
   resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício para ver a evolução e comparar com a vez anterior."],
   semMidi:"Dá para ver, ouvir e tocar junto. Na Avaliação, você mesmo marca se acertou."
 });
 
 /* ---------- Ligação da Timeline com este aplicativo ---------- */
 const TL=criaTimeline({chave:"keyScaleAcademy.timeline",antesDe:$("fimb"),poe:p=>$("kbwrap").after(p),nome:n=>cur.nm[n%12],mudou:()=>drawDots()});
-let tlN=0; // notas da escala já tocadas pelo aplicativo, para destacar o começo de cada tempo
+let tlN=0; // cliques já dados com a escala tocando, para destacar o começo de cada compasso
 const tlAtraso=()=>ac?(ac.outputLatency||ac.baseLatency||0)*1000:0; // o marcador fica onde o som é ouvido
 function tlInicia(){
   const x=recEx(exCtx());tlN=0;
-  TL.inicia({tipo:"pulso",tit:x.tit+(evalMode?" (Avaliação)":" (Estudo)")+" · "+bpmVal+" BPM",pxs:evalMode||troca()==="q"?Math.max(150,46*bpmVal/15):Math.max(70,1.5*bpmVal)});
+  TL.inicia({tipo:"pulso",tit:x.tit+(evalMode?" (Avaliação)":" (Estudo)")+" · "+bpmVal+" BPM",pxs:evalMode||troca()===1?Math.max(150,46*bpmVal/60):Math.max(70,Math.min(180,1.5*bpmVal),.4*bpmVal)});
 }
 function tlLivre(){ // Estudo sem a escala tocando: não há marcador de tempo, então conta a partir da primeira nota
   const x=recEx(exCtx());
@@ -1747,7 +1756,7 @@ function along(note,t){
   const L=seq.length-($("loop").checked&&$("dir").value==="ambos"?1:0), at=i=>seq[(i%L+L)%L], hit=i=>(note-at(i))%12===0;
   if(pr.lastM!==null&&(note-pr.lastM)%12===0&&!pr.last.has(note)){pr.last.add(note);paint(note,"good");return;} // a outra mão
   // notas de um clique ou mais: vale a nota da vez, com uma folga perto da troca
-  const v=troca(),q=v==="q",now=idx-1,per=v*60000/bpmVal,f=q||v==="off"?0:Math.min(300,per*.35),dt=performance.now()-notaT;
+  const v=troca(),q=rapida(),now=idx-1,per=v*60000/bpmVal,f=q||v==="off"?0:Math.min(300,per*.35),dt=performance.now()-notaT;
   const i=(q?[now,now+1,now-1]:[now,...(f&&dt>per-f?[now+1]:[]),...(dt<f?[now-1]:[])]).find(hit), order=q&&pr.lastM!==null&&hit(pr.idx);
   if(!q&&i!==undefined){const k=volta*1000+i;if(pr.feita===k){paint(note,"good");return;}pr.feita=k;}
   if(order||i!==undefined){
@@ -1765,7 +1774,7 @@ function prOk(note,now,c="good"){
   prShow();
 }
 function prDone(now){
-  const s=(now-pr.t0)/1000, bpm=Math.round((seq.length-1)/4/s*60), err=pr.err;
+  const s=(now-pr.t0)/1000, bpm=Math.round((seq.length-1)/s*60), err=pr.err;
   pr.idx=0;pr.err=0;pr.t0=now;
   if(!evalMode){TL.resp(true);if(!playing)TL.fim();}
   const p=histAdd(evalMode?"aval":"estudo",pr.ctx,{e:err,c:seq.length-(evalMode?Math.min(err,seq.length):0),ms:Math.round(s*1000),b:bpm});
@@ -1814,9 +1823,9 @@ MT=criaMetronomo({bpm:()=>bpmVal,som:$("clk"),ciclos:"cicl"});
 $("cicl").addEventListener("change",()=>{ciclUI();cfgSave();barraCic();});
 const forte=n=>MT.compasso()>1&&n%MT.compasso()===0; // primeiro clique do compasso; n conta a partir do início da escala
 const ev={n:0,next:0,start:0,timer:null,shown:0,q:[],ask:0,ent:4}; // ent: tempos da entrada; ask: voltas tocadas sem o MIDI, à espera do usuário marcar se acertou
-const evDur=()=>seq.length*15/bpmVal; // duração da escala, em segundos
+const evDur=()=>seq.length*60/bpmVal; // duração da escala, em segundos
 function evStart(){
-  Object.assign(ev,{n:0,next:ac.currentTime+.15,shown:0,q:[],ask:0,ent:MT.contagem()});ev.start=ev.next+ev.ent*60/bpmVal;
+  Object.assign(ev,{n:0,next:ac.currentTime+.15,shown:0,q:[],ask:0,ent:MT.contagem()});ev.start=ev.next+ev.ent*contBeat();
   clearInterval(ev.timer);ev.timer=setInterval(evTick,25);evTick();
 }
 function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes da hora
@@ -1824,12 +1833,11 @@ function evTick(){ // agenda os clicks pelo relógio do áudio, um pouco antes d
   if(ev.next<ac.currentTime-.5)ev.next=ac.currentTime+.05; // a página ficou parada: não despeja os clicks atrasados
   while(ev.next<ac.currentTime+.12){
     if(clk.aval)click(ev.next,forte(ev.n-ev.ent));
-    const t=performance.now()+(ev.next-ac.currentTime)*1000+tlAtraso(),iv=beat*1000,ent=ev.n<ev.ent; // um traço por click e, depois da entrada, um para cada uma das 4 notas do tempo
-    TL.marca({t,iv:ent?iv:iv/4,rot:String(ent?ev.ent-ev.n:(ev.n-ev.ent)%MT.compasso()+1),ent});
-    if(!ent)for(let i=1;i<4;i++)TL.marca({t:t+iv*i/4,iv:iv/4,forte:false});
-    ev.q.push(ev.next);ev.n++;ev.next+=beat;
+    const t=performance.now()+(ev.next-ac.currentTime)*1000+tlAtraso(),ent=ev.n<ev.ent,d=ent?contBeat():beat; // um traço por click, e cada click é uma nota
+    TL.marca({t,iv:d*1000,rot:String(ent?ev.ent-ev.n:(ev.n-ev.ent)%MT.compasso()+1),ent,forte:ent||forte(ev.n-ev.ent)});
+    ev.q.push(ev.next);ev.n++;ev.next+=d;
   }
-  if(ev.ent&&ev.n<=ev.ent)ev.start=ev.next+(ev.ent-ev.n)*beat;
+  if(ev.ent&&ev.n<=ev.ent)ev.start=ev.next+(ev.ent-ev.n)*contBeat();
   while(ev.q.length&&ev.q[0]<=ac.currentTime){ev.q.shift();ev.shown++;if(ev.shown<=ev.ent+1){MT.numero(ev.ent+1-ev.shown);prShow();}}
   if(!midi.ok&&evNada())barraCic();
   if(!midi.ok&&ciclos()&&evNada()&&ev.n>ev.ent&&ac.currentTime>=ev.start+ciclos()*evDur())fim(); // sem o MIDI não dá para saber quando a escala terminou: conta o tempo dela
