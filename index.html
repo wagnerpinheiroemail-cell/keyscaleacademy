@@ -305,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 j</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 k</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -870,6 +870,10 @@ const MODO={aval:"Avaliação",solo:"Avaliação sem MIDI",estudo:"Estudo",junto
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 const pl=(n,um,varios)=>n+" "+(n===1?um:varios);
 const pct=r=>Math.round(100*r.c/(r.c+r.e||1));
+// ordem da lista de exercícios: alfabética, com as notas na sequência Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si
+const NOTA_N={'Dó':0,'Ré':2,Mi:4,'Fá':5,Sol:7,'Lá':9,Si:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const comNotas=s=>s.replace(/(?<![\p{L}\d])(Dó|Ré|Mi|Fá|Sol|Lá|Si|[A-G])([♯#]+|[♭b]+)?(?=m?(?![\p{L}\d]))/gu,(_,n,a='')=>String((NOTA_N[n]+(/[♯#]/.test(a)?1:-1)*a.length+12)%12).padStart(2,'0'));
+const ordemEx=(a,b)=>comNotas(a).localeCompare(comNotas(b),'pt-BR',{numeric:true})||a.localeCompare(b,'pt-BR');
 function exName(r){
   const s=SCALES.find(x=>x.n===r.s), off=s&&s.off||0;
   return names(r.k)[(r.k+off)%12]+" "+r.s+" · "+pl(r.o,"oitava","oitavas")+", "+["ascendente","ascendente e descendente","descendente"][+r.d]+(r.tr?r.tr==="off"?" · nota pelo Próximo":" · "+pl(r.tr,"clique","cliques")+" por nota":"");
@@ -923,7 +927,7 @@ function renderResumo(keep){
   if(!l.length){box.append(el("p","sumtxt",(aluno?"Ainda não há exercícios salvos. ":"Ainda não há exercícios. ")+"Toque uma escala até o fim com o teclado MIDI, ou faça a Avaliação sem ele e marque se acertou: o resultado aparece aqui."));return;}
   const g=new Map(); // exercício -> resultados, com o mais recente primeiro na lista
   l.forEach(r=>{const k=exKey(r),a=g.get(k)||[];g.delete(k);a.push(r);g.set(k,a);});
-  sel.replaceChildren(...[...g].map(([k,a])=>[MODO[a[0].m]+": "+exName(a[0]),k,a.length]).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR",{numeric:true})).map(([n,k,q])=>new Option(n+" ("+q+")",k))); // em ordem alfabética
+  sel.replaceChildren(...[...g].map(([k,a])=>[MODO[a[0].m]+": "+exName(a[0]),k,a.length]).sort((a,b)=>ordemEx(a[0],b[0])).map(([n,k,q])=>new Option(n+" ("+q+")",k)));
   sel.value=keep&&g.has(old)?old:[...g.keys()].pop(); // ao abrir, o feito por último
   const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
   $("sumLimpa").append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
