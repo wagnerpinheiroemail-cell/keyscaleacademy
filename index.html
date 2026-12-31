@@ -105,15 +105,26 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 .grid select{width:auto;min-width:100%;max-width:100%}
 }
 .limpar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:.9rem}.limpar div{display:flex;gap:8px}.limpar .apaga{background:#c93434;border-color:#c93434;color:#fff}
-#sumFilter select{width:auto;max-width:100%}
+#sumFilter select{width:auto}
 .usr select,.head .usr select{flex:0 1 auto;width:auto;max-width:200px}
 .mhelp input[type=text]{width:100%;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
 .mhelp [hidden]{display:none}
 .mhelp .alold,.aluno .alold{white-space:normal;overflow:visible;font-size:15px;font-weight:400;line-height:1.35;color:inherit}.alold{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.alold[hidden]{display:none}.alold input{flex:none;width:22px!important;height:22px;margin:0!important}
+/* resultados: tons dentro de cada modo */
+.tomb{display:block;border:0!important;background:none!important;color:inherit;font:inherit;font-weight:600;padding:4px 0!important;text-align:left;white-space:normal;cursor:pointer}.tomb::before{content:'▸';display:inline-block;width:1.1em;color:var(--muted)}.tomb[aria-expanded=true]::before{content:'▾'}
+.tomf{display:block;padding-left:1.1em;font-size:.8rem;color:#9a5b00;white-space:normal}.tomr td:first-child{padding-left:1.7em!important}.tomr td{color:var(--muted)}
+/* resultados: exercício, Limpar e Fechar sempre visíveis no topo */
+#resumo header{flex-wrap:wrap;z-index:2;border-bottom:1px solid var(--line)}#resumo header h2{flex:1;min-width:0}
+#sumFilter{flex:1 1 100%;min-width:0;max-width:100%}#sumFilter[hidden]{display:none}#sumFilter label{display:block;margin-bottom:3px;font-size:.75rem;color:var(--muted)}
+.sumg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 30px;align-items:start}
+@media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
+.resumo .tomt{width:100%;min-width:0}.resumo .tomt :is(td,th){text-align:right;vertical-align:middle;padding:6px 4px;min-width:0!important;white-space:normal!important}.resumo .tomt :is(td,th):first-child{text-align:left}
+.sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
+#resumo header{position:sticky;top:-16px;margin:-16px -18px 10px;padding:12px 18px 10px;background:var(--panel)}@media (prefers-color-scheme:dark){.tomf{color:#f0b84a}}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .mhelp .acts .pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .mhelp .acts .pri.del{background:#c23434;border-color:#c23434;color:#fff}
-.mhelp.resumo{width:min(960px,96vw)}
+.mhelp.resumo{width:min(1240px,96vw)}
 .resumo header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .resumo header h2{margin:0;overflow-wrap:anywhere}
 .resumo h3{font-size:1rem;margin:18px 0 4px}
@@ -294,7 +305,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 h</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 i</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -353,9 +364,8 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
   </form>
 </dialog>
 <dialog class="mhelp resumo" id="resumo" aria-labelledby="sumTitle">
-  <header><h2 id="sumTitle"></h2><button class="sbtn" id="sumClose">Fechar</button></header>
+  <header><h2 id="sumTitle"></h2><button class="sbtn" id="sumClose">Fechar</button><div id="sumFilter" hidden><label for="sumEx">Evolução no exercício</label><div class="sumex"><select id="sumEx" autocomplete="off"></select><div id="sumLimpa"></div></div></div></header>
   <p class="sumtxt" id="sumFail" hidden>O navegador não deixou salvar o histórico. Estes resultados se perdem ao fechar a página.</p>
-  <div id="sumFilter"><label for="sumEx">Evolução no exercício</label><select id="sumEx"></select></div>
   <div id="sumBody"></div>
 </dialog>
 <dialog class="mhelp" id="midiHelp" aria-labelledby="mhTitle">
@@ -882,12 +892,29 @@ function limpaEx(n,apaga){
   const pede=()=>{const s=document.createElement('span'),g=document.createElement('div'),nao=bt('Cancelar','',()=>{ini();d.firstChild.focus();});s.setAttribute('role','status');s.textContent='Apagar '+(n===1?'o resultado':'os '+n+' resultados')+' deste exercício? Não dá para desfazer.';g.append(nao,bt('Apagar',' apaga',apaga));d.replaceChildren(s,g);nao.focus();};
   ini();return d;
 }
+// Uma linha por modo, que abre e mostra os tons dela, do que mais precisa de treino ao melhor. r: {id,nome,ok,bad,vez,tons:{tom:[ok,bad,vez]}}
+// "Praticar mais": até 3 tons com menos de 80% e pelo menos 3 respostas
+const tomAberto=new Set(),porCento=(a,b)=>a+b?Math.round(a/(a+b)*100):0;
+function linhaTons(r,nomeTom,cels){
+  const l=Object.entries(r.tons).map(([t,c])=>({t:+t,ok:c[0],bad:c[1],vez:c[2]||0})).filter(x=>x.ok+x.bad).sort((a,b)=>porCento(a.ok,a.bad)-porCento(b.ok,b.bad)||b.ok+b.bad-a.ok-a.bad||a.t-b.t);
+  if(!l.length)return `<tr><td>${r.nome}</td>${cels(r)}</tr>`;
+  const ab=tomAberto.has(r.id),fraco=l.filter(x=>x.ok+x.bad>=3&&porCento(x.ok,x.bad)<80).slice(0,3),s=(k)=>r[k]-l.reduce((a,x)=>a+x[k],0),resto={ok:s('ok'),bad:s('bad'),vez:s('vez')||0};
+  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco.length?`<small class="tomf">Praticar mais: ${fraco.map(x=>nomeTom(x.t)).join(', ')}</small>`:''}</td>${cels(r)}</tr>`
+    +l.map(x=>`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>${nomeTom(x.t)}</td>${cels(x)}</tr>`).join('')
+    +(resto.ok>0||resto.bad>0?`<tr class="tomr" data-de="${r.id}"${ab?'':' hidden'}><td>Sem o tom registrado</td>${cels(resto)}</tr>`:'');
+}
+function abreTons(e){
+  const b=e.target.closest('.tomb');if(!b)return;
+  const id=b.dataset.tom,ab=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',ab);if(ab)tomAberto.add(id);else tomAberto.delete(id);
+  b.closest('table').querySelectorAll('.tomr').forEach(x=>{if(x.dataset.de===id)x.hidden=!ab});
+}
 let sumMax=50;
 function renderResumo(keep){
   const l=loadHist(), box=$("sumBody"), sel=$("sumEx"), old=sel.value;
   $("sumTitle").textContent=aluno?"Resultados de "+alunoNome():"Resultados sem usuário";
   $("sumFail").hidden=!histFail||!aluno;
-  $("sumFilter").hidden=!l.length;
+  $("sumFilter").hidden=!l.length;$("sumLimpa").replaceChildren();
   box.replaceChildren();
   if(!aluno){
     const n=el("p","semu"),b=el("button","sbtn","Criar usuário");b.type="button";b.onclick=()=>{$("resumo").close();openAluno(false);};
@@ -899,9 +926,10 @@ function renderResumo(keep){
   sel.replaceChildren(...[...g].reverse().map(([k,a])=>new Option(MODO[a[0].m]+": "+exName(a[0])+" ("+a.length+")",k)));
   if(keep&&g.has(old))sel.value=old;
   const a=g.get(sel.value), u=a[a.length-1], p=a[a.length-2], j=u.m==="junto", solo=u.m==="solo";
-  box.append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
+  $("sumLimpa").append(limpaEx(a.length,()=>{ // relê o que está salvo: outra aba pode ter gravado mais
     const h=loadHist(),k=exKey(u);for(let i=h.length;i--;)if(exKey(h[i])===k)h.splice(i,1);
     if(aluno)saveHist();renderResumo(false);sel.focus();}));
+  const corpo=el("div","sumg"),colA=el("div"),colB=el("div");corpo.append(colA,colB);box.append(corpo);
   const tiles=el("div","tiles"), tile=(t,v,n)=>{const e=el("div","tile");e.append(el("span","",t),el("b","",v),el("small","",n));tiles.append(e);};
   const val=r=>solo?acertou(r):j?pct(r)+"% certas":r.b+" BPM", sub=r=>(solo?r.b+" BPM":r.e?pl(r.e,"erro","erros"):"sem erros")+" · "+fmtD(r.t);
   tile("Primeiro",val(a[0]),sub(a[0]));
@@ -909,16 +937,22 @@ function renderResumo(keep){
   tile("Último",val(u),sub(u));
   const clean=a.filter(r=>!r.e);
   if(!j)tile(solo?"Mais rápido que acertou":"Mais rápido sem erros",clean.length?Math.max(...clean.map(r=>r.b))+" BPM":"—",clean.length?(solo?"acertou ":"")+pl(clean.length,"vez","vezes")+(solo?" em ":" sem erros em ")+a.length:"ainda não houve");
-  box.append(tiles);
-  if(p)box.append(el("p","sumtxt","Do anterior para o último: "+diff(u,p)+". Desde o primeiro: "+diff(u,a[0])+"."));
+  colA.append(tiles);
+  if(p)colA.append(el("p","sumtxt","Do anterior para o último: "+diff(u,p)+". Desde o primeiro: "+diff(u,a[0])+"."));
   if(solo);
   else if(a.length>1){
     const last=a.slice(-40), w=el("div","charts");
     if(j)w.append(chart(last,"Notas certas (%)",pct,100));
     else w.append(chart(last,"Velocidade alcançada (BPM)",r=>r.b),chart(last,"Erros por escala",r=>r.e));
-    box.append(w);
-    if(a.length>40)box.append(el("p","sumtxt","Os gráficos mostram as últimas 40 vezes."));
-  }else box.append(el("p","sumtxt","O gráfico de evolução aparece a partir da segunda vez neste exercício."));
+    colA.append(w);
+    if(a.length>40)colA.append(el("p","sumtxt","Os gráficos mostram as últimas 40 vezes."));
+  }else colA.append(el("p","sumtxt","O gráfico de evolução aparece a partir da segunda vez neste exercício."));
+  { // por modo e escala, com as tonalidades dentro. Acerto = escala tocada sem erros
+    const m=new Map();l.forEach(r=>{const id=r.m+"|"+r.s,x=m.get(id)||{id,nome:MODO[r.m]+", "+r.s,ok:0,bad:0,vez:0,tons:{}},t=x.tons[r.k]||(x.tons[r.k]=[0,0,0]),e=r.e?1:0;x[e?"bad":"ok"]++;x.vez+=r.e;t[e]++;t[2]+=r.e;m.set(id,x);});
+    const cel=x=>`<td>${x.ok+x.bad}</td><td>${x.ok}</td><td>${porCento(x.ok,x.bad)}%</td>`,ord=Object.keys(MODO),w=el("div","tw");
+    w.innerHTML=`<table class="tomt"><thead><tr><th scope="col">Modo e escala</th><th scope="col">Vezes</th><th scope="col">Sem erros</th><th scope="col">Percentual</th></tr></thead><tbody>${[...m.values()].sort((a,b)=>ord.indexOf(a.id.split("|")[0])-ord.indexOf(b.id.split("|")[0])||b.ok+b.bad-a.ok-a.bad).map(r=>linhaTons(r,t=>keyEl.options[t].text,cel)).join("")}</tbody></table>`;
+    colB.append(el("h3","","Por modo e tonalidade"),el("p","sumtxt","Toque em uma linha para ver as tonalidades, da que mais precisa de treino à melhor. O percentual é de escalas tocadas sem erros."),w);
+  }
   const days=new Set(l.map(r=>new Date(r.t).toDateString())).size;
   box.append(el("h3","","Todos os exercícios"),el("p","sumtxt",pl(l.length,"exercício","exercícios")+" em "+pl(days,"dia","dias")+"."));
   const tw=el("div","tw"), tb=el("table"), hr=el("tr"), prev=new Map(), rows=[];
@@ -961,7 +995,8 @@ function chart(a,title,f,top){ // linha de um exercício, uma marca por vez que 
 }
 $("sumBtn").onclick=()=>{if(playing)stop();sumMax=50;renderResumo(false);$("resumo").showModal();$("resumo").scrollTop=0;};
 $("sumClose").onclick=()=>$("resumo").close();
-$("sumEx").addEventListener("change",()=>renderResumo(true));
+$("sumEx").addEventListener("change",()=>{renderResumo(true);$("resumo").scrollTop=0;});
+$("sumBody").addEventListener("click",abreTons);
 $("aluno").addEventListener("change",()=>{
   const v=$("aluno").value;
   if(v==="+"||v==="-"){$("aluno").value=aluno;openAluno(v==="-");return;}
@@ -1722,7 +1757,7 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício para ver a evolução e comparar com a vez anterior. Limpar este exercício apaga só os resultados do que está escolhido."],
+  resultados:["Resultados","Cada escala tocada até o fim fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades: “Praticar mais” mostra as que têm menos de 80% das escalas sem erros. Limpar este exercício apaga só os resultados do que está escolhido."],
   semMidi:"Dá para ver, ouvir e tocar junto. Na Avaliação, você mesmo marca se acertou."
 });
 
