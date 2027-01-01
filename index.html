@@ -232,6 +232,12 @@ select:disabled{opacity:.5}
 .lt-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:5px}
 .lt-top b{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .lt-res{flex:1 1 260px;min-width:0;display:flex;flex-wrap:wrap;gap:0 12px;color:var(--gv-mute);font-variant-numeric:tabular-nums}
+.lt-med{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:3px 0 1px}
+.lt-med b{font-size:inherit}
+.lt-reg{position:relative;flex:1 1 210px;max-width:460px;height:34px;margin:0 10px 0 4px;font-size:11px;line-height:12px}
+.lt-reg svg{position:absolute;left:0;top:9px;width:100%;height:12px;border-radius:3px;background:var(--gv-bg);overflow:visible}
+.lt-reg i{position:absolute;top:0;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:8px solid;border-bottom:0}
+.lt-reg u{position:absolute;top:22px;transform:translateX(-50%);text-decoration:none;white-space:nowrap}
 .lt-acts{display:flex;gap:5px;margin-left:auto}
 .lt-acts button{min-width:36px;height:34px;margin:0;padding:0 10px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .lt-acts button[aria-pressed="true"]{background:var(--gv-pri);border-color:var(--gv-pri);color:var(--gv-pri-ink)}
@@ -315,7 +321,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 b</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 c</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -1489,6 +1495,25 @@ function criaTimeline(o){
     return r;
   }
 
+  /* precisão no conjunto, no fim: a distância média entre as notas certas e o click, comparada com a folga, que é o limite aceitável. A régua começa em 0 (em cima do click):
+     a faixa verde vai até o limite, cada risco é uma nota e o ▼ é a média. Quando a folga muda no meio do exercício, tudo é medido em partes dela */
+  function medidor(c){
+    const p=X.tipo==='pulso',l=[];
+    X.n.forEach(x=>{const r=p?mede(x):x;if(r.ok!==true||(p?r.i<0:x.k===undefined))return;const d=p?r.d:x.k;l.push({d,a:Math.abs(d),f:tolera(p?X.m[r.i].iv:x.kv)});});
+    if(l.length<3)return null;
+    const md=f=>l.reduce((s,x)=>s+f(x),0)/l.length,fol=md(x=>x.f),varia=l.some(x=>Math.abs(x.f-fol)>1),v=varia?md(x=>x.a/x.f):md(x=>x.a)/fol,falta=Math.round(md(x=>x.a))-Math.round(fol);
+    const fim=Math.max(2.5,v*1.25),cor=v<=1?c.ok:v<=1.5?c.tarde:c.bad,pc=z=>Math.min(100,z/fim*100).toFixed(2),n=f=>l.filter(x=>f(x.a/x.f)).length;
+    const dif=varia?Math.round(Math.abs(v-1)*100)+'% '+(v<=1?'abaixo':'acima')+' do limite':falta===0?'no limite':Math.abs(falta)+' ms '+(falta<0?'dentro':'além')+' do limite';
+    const e=el('div','lt-med'),t=el('span'),s=el('b','',dif),reg=el('div','lt-reg'),traco=(f,k)=>'<path d="'+l.filter(f).map(x=>'M'+(Math.min(1,x.a/x.f/fim)*1000).toFixed(1)+' 1V11').join('')+'" stroke="'+k+'" stroke-width="2" stroke-opacity=".75" vector-effect="non-scaling-stroke" fill="none"/>';
+    s.style.color=cor;t.append('Precisão no conjunto: ',s);
+    reg.innerHTML='<svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect width="'+1000/fim+'" height="12" fill="'+c.faixa+'"/>'+traco(x=>x.a<=x.f,c.ok)+traco(x=>x.a>x.f&&x.d<0,c.cedo)+traco(x=>x.a>x.f&&x.d>0,c.tarde)+'<path d="M'+1000/fim+' -2V14" stroke="'+c.ink+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><i style="left:'+pc(v)+'%;color:'+cor+'"></i><u style="left:0;transform:none">0</u><u style="left:'+pc(1)+'%">limite'+(varia?'':' '+Math.round(fol)+' ms')+'</u>'
+      +(v>1.9?'<u style="left:'+pc(v)+'%;color:'+cor+'">média'+(varia?'':' '+Math.round(fol+falta)+' ms')+'</u>':'');
+    reg.title='0 é em cima do click. Cada risco é uma nota certa, e o ▼ é a média';
+    const pt=n(z=>z>1&&z<=1.5),lg=n(z=>z>1.5);
+    e.append(t,reg,el('span','',[[n(z=>z<=1),' dentro'],[pt,' por pouco'],[lg,' longe']].filter(z=>z[0]).map(z=>z.join('')).join(', ')));
+    return e;
+  }
+
   /* onde o usuário mais demora: {rot, v, med}, em ms, ou null se nada se destaca. No 'pulso', a nota que mais atrasa; na 'janela', o marcador em
      que o acerto mais demora ou, com um marcador só (uma nota depois da outra, no próprio tempo), a nota que mais demora a vir */
   function demora(){
@@ -1535,6 +1560,7 @@ function criaTimeline(o){
       if(r.length)bota('Tempo médio até acertar: '+seg(r.reduce((p,v)=>p+v,0)/r.length));
       const d=X.on?null:demora();if(d)bota('Você demora mais em: '+d.rot+' ('+seg(d.v)+')');
     }
+    const md=!X.sel&&!X.on&&X.n.length?medidor(c):null;if(md)out.push(md);
     res.replaceChildren(...out);
     cv.setAttribute('aria-label','Linha do tempo. '+res.textContent);
   }
@@ -1576,6 +1602,7 @@ function criaTimeline(o){
     for(let s=Math.ceil((Math.max(0,t0)-X.zero)/1000/passo)*passo;s*1000+X.zero<=Math.min(t1,T);s+=passo)if(s>=0)texto(relogio(s*1000),x(s*1000+X.zero),7,c.mute,'11px');
     // marcadores
     const i0=Math.max(0,indice(t0-220/k));let ultL=-99,ultR=-1e9;
+    let gr=null,gi=0;                                      // o click ouvido ou contado: a hora de um clique e o intervalo, pela última nota medida
     for(let i=i0;i<M.length&&M[i].t<=t1+120/k;i++){
       const m=M[i],px=x(m.t),forte=m.forte!==false;
       if(pulso){
@@ -1584,7 +1611,14 @@ function criaTimeline(o){
         if(px-ultL>=(forte?3:7)){linha(px,forte?Y0+9:Y1,Y2,forte?c.mute:c.line,forte?1.5:1,m.ent?[2,3]:[]);ultL=px;}
       }else{
         const f=i+1<M.length?M[i+1].t:T;
-        if(m.tq*k>=8)for(let t=m.t+m.tq*Math.max(1,Math.floor((t0-m.t)/m.tq));t<Math.min(f,t1)-1;t+=m.tq)linha(x(t),Y1,Y2,c.line,1,[2,3]);
+        for(;gi<X.n.length&&(X.n[gi].t<f||!gr);gi++)if(X.n[gi].k!==undefined)gr={t:X.n[gi].t-X.n[gi].k,iv:X.n[gi].kv};
+        if(gr){                                            // com o click: a faixa verde é a folga de cada clique, como nos marcadores do Scale
+          const tol=tolera(gr.iv),a=Math.max(m.t,t0),z=Math.min(f,t1);
+          if(gr.iv*k>=8)for(let t=gr.t+gr.iv*Math.ceil((a-tol-gr.t)/gr.iv);t-tol<z;t+=gr.iv){
+            const e=Math.max(a,t-tol),d=Math.min(z,t+tol);if(d>e&&tol*k>1){g.fillStyle=c.faixa;g.fillRect(x(e),Y1,(d-e)*k,Y2-Y1);}
+            if(t>=a&&t<z)linha(x(t),Y1,Y2,c.line,1,[2,3]);
+          }
+        }else if(m.tq*k>=8)for(let t=m.t+m.tq*Math.max(1,Math.floor((t0-m.t)/m.tq));t<Math.min(f,t1)-1;t+=m.tq)linha(x(t),Y1,Y2,c.line,1,[2,3]);
         if(px-ultL>=3){linha(px,Y0+1,Y2,c.mute,1.5);ultL=px;}
       }
       if(m.rot){
@@ -1798,6 +1832,8 @@ function criaAjuda(o){
       ['Ativar timeline','Marque antes de tocar para registrar o tempo de cada nota. Desmarcada, nada é registrado.'],
       ['O que aparece','Uma linha do tempo com os marcadores do exercício e as notas que você tocou: no tempo, adiantadas, atrasadas ou erradas.'],
       ['No tempo do click','No fim, mostra a porcentagem de notas tocadas dentro da folga permitida. A folga depende da velocidade e vai até 0,2 segundo para cada lado. Com um número de cliques em Avançar, a conta é sempre feita, com ou sem o som do click. Em OFF ou AUTO, só quando “Som ativado” está ligado no Metrônomo.'],
+      ['Precisão no conjunto','No fim, mostra a quantos milésimos de segundo (ms) a média das suas notas certas ficou do limite aceitável, para dentro ou para fora. Na régua, 0 é em cima do click, a faixa verde vai até o limite, cada risco é uma nota e o ▼ é a média. Verde: dentro do limite. Laranja: passou até a metade do limite. Vermelho: mais que isso. “Por pouco” e “longe” seguem a mesma conta. Riscos roxos são notas adiantadas e laranja, atrasadas.'],
+      ['Faixas verdes','Na linha do tempo, marcam a folga em volta de cada clique: a nota dentro da faixa está no tempo.'],
       ['Tendência','O desvio médio em relação ao click e se você costuma adiantar ou atrasar.'],
       ['Onde você mais demora','No fim, aponta o acorde, a escala ou a nota em que você mais demorou ou atrasou, quando a diferença para a sua média é clara.'],
       ['Ver tudo, − e +','Mostram o exercício inteiro ou mudam o zoom.']]],
