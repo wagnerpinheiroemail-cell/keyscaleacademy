@@ -298,7 +298,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .aj-dlg :focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 /* ===== fim do bloco Ajuda ===== */
 @media (min-width:701px){.bar{gap:8px}.bar .go{min-width:92px;padding-left:12px;padding-right:12px}.num button{width:33px}}
-@media (max-width:700px){.bar .fimb{order:2;flex:1 0 100%}.bar .gv-par{order:1}.bar{gap:8px}}
+@media (max-width:700px){.bar .fimb{order:2;flex:1 0 100%}.bar{gap:8px}}
 @media (max-width:1239px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 10px}.bar .lt-par .lt-op{padding:0 8px;gap:5px}.bar .lt-par .lt-btn{padding:0 9px}}
 /* tablet deitado: os botões continuam em uma linha só */
 @media (min-width:1100px) and (max-width:1420px){.bar .lt-par,.bar .gv-btn{font-size:14px}.bar .gv-btn{padding:0 7px}.bar .lt-par .lt-op{padding:0 6px}.bar .lt-par .lt-btn{padding:0 7px}.bar .go{min-width:80px;padding-left:9px;padding-right:9px}}
@@ -315,7 +315,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 a</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 b</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -2044,7 +2044,8 @@ try{const o=JSON.parse(localStorage.getItem("ksa-click"));for(const k in clk)if(
 const clkUI=()=>{$("clk").checked=clk[evalMode?"aval":"estudo"];if(MT)MT.mostra();};
 $("clk").onchange=e=>{clk[evalMode?"aval":"estudo"]=e.target.checked;try{localStorage.setItem("ksa-click",JSON.stringify(clk));}catch(err){}if(!playing)prShow();}; // vale na hora, sem parar a escala
 $("cont").addEventListener("change",()=>{if(!playing)prShow();}); // muda o texto da entrada
-$("ltAtiva").closest(".lt-par").before($("mt"));clkUI();
+$("ltAtiva").closest(".lt-par").after($("mt"));   /* Gravar, Gravações, Ativar timeline, Timeline, Metrônomo */
+clkUI();
 MT=criaMetronomo({bpm:()=>bpmVal,som:$("clk"),ciclos:"cicl"});
 $("cicl").addEventListener("change",()=>{ciclUI();cfgSave();barraCic();});
 const forte=n=>MT.compasso()>1&&n%MT.compasso()===0; // primeiro clique do compasso; n conta a partir do início da escala
