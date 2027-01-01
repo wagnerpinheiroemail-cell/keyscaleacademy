@@ -120,6 +120,7 @@ select{width:100%;min-width:0;padding:8px 6px;border-radius:8px;border:1px solid
 @media(min-width:900px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#resumo header{flex-wrap:nowrap;align-items:flex-start}#resumo header h2{flex:0 1 auto;max-width:260px;padding-top:4px}#sumFilter{order:1;flex:1 1 0}#sumClose{order:2;margin-left:auto}#sumFilter .sumex{flex-wrap:nowrap}.sumex select{flex:0 1 auto}#sumLimpa{flex:none;max-width:60%}}
 .resumo .tomt{width:100%;min-width:0}.resumo .tomt :is(td,th){text-align:right;vertical-align:middle;padding:6px 4px;min-width:0!important;white-space:normal!important}.resumo .tomt :is(td,th):first-child{text-align:left}
 .sumex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sumex select{min-width:0;max-width:100%}#sumLimpa .limpar{margin:0}
+.lixo{width:34px;padding:0 0 0 4px!important;text-align:right!important;vertical-align:middle!important}.lixo button{display:inline-grid;place-items:center;width:34px;height:30px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted,var(--mute));cursor:pointer;vertical-align:middle}.lixo button:hover,.lixo button:focus-visible{color:#e05252;background:#e0525222}.lixo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lixoq td{text-align:left!important}.lixoq .limpar{margin:2px 0}
 #resumo header{position:sticky;top:-16px;margin:-16px -18px 10px;padding:12px 18px 10px;background:var(--panel)}@media (prefers-color-scheme:dark){.tomf{color:#f0b84a}}
 .semu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 14px!important;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.semu span{flex:1 1 260px}
 .mhelp .acts .pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -321,7 +322,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 c</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 d</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -907,6 +908,19 @@ function diff(r,p){ // comparação em palavras
   const e=r.e-p.e,b=r.b-p.b;
   return [e?pl(Math.abs(e),"erro","erros")+(e<0?" a menos":" a mais"):"mesmos erros",b?Math.abs(b)+" BPM "+(b>0?"mais rápido":"mais lento"):"mesmo BPM"].join(", ");
 }
+// lixeira no fim da linha de uma sessão: a pergunta aparece no lugar da linha, porque não dá para desfazer. apaga(): apaga só ela e refaz a tela
+function lixeira(tr,quando,apaga){
+  const c=document.createElement('td'),b=document.createElement('button');c.className='lixo';b.type='button';b.title='Excluir esta sessão';b.setAttribute('aria-label','Excluir a sessão de '+quando);
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';c.append(b);tr.append(c);
+  b.addEventListener('click',()=>{
+    const q=document.createElement('tr'),d=document.createElement('td'),l=document.createElement('div'),s=document.createElement('span'),g=document.createElement('div');
+    const bt=(t,k,f)=>{const x=document.createElement('button');x.type='button';x.className='sumbtn sbtn'+k;x.textContent=t;x.addEventListener('click',f);return x;};
+    q.className='lixoq';d.colSpan=tr.children.length;l.className='limpar';s.setAttribute('role','status');s.textContent='Excluir a sessão de '+quando+'? Não dá para desfazer.';
+    const nao=bt('Cancelar','',()=>{q.replaceWith(tr);b.focus();});
+    g.append(nao,bt('Excluir',' apaga',()=>{const r=document.getElementById('resumo'),y=r.scrollTop;apaga();r.scrollTop=y;document.getElementById('sumClose').focus({preventScroll:true});}));
+    l.append(s,g);d.append(l);q.append(d);tr.replaceWith(q);nao.focus();
+  });
+}
 // "Limpar este exercício" pede a confirmação no mesmo lugar, porque não dá para desfazer. n: quantos resultados; apaga(): apaga e refaz a tela
 function limpaEx(n,apaga){
   const d=document.createElement('div');d.className='limpar';
@@ -994,12 +1008,13 @@ function renderResumo(keep){
   const days=new Set(l.map(r=>new Date(r.t).toDateString())).size;
   box.append(el("h3","","Todos os exercícios"),el("p","sumtxt",pl(l.length,"exercício","exercícios")+" em "+pl(days,"dia","dias")+"."));
   const tw=el("div","tw"), tb=el("table"), hr=el("tr"), prev=new Map(), rows=[];
-  ["Data","Modo","Escala","Erros","Tempo","BPM","BPM escolhido","Comparado ao anterior"].forEach(t=>{const h=el("th","",t);h.scope="col";hr.append(h);});
+  ["Data","Modo","Escala","Erros","Tempo","BPM","BPM escolhido","Comparado ao anterior"].forEach(t=>{const h=el("th","",t);h.scope="col";hr.append(h);});{const h=el("th","lixo");h.setAttribute("aria-label","Excluir");hr.append(h);}
   l.forEach(r=>{const k=exKey(r);rows.push([r,prev.get(k)]);prev.set(k,r);});
   const tbd=el("tbody"), th=el("thead");th.append(hr);
   rows.reverse().slice(0,sumMax).forEach(([r,p])=>{
     const tr=el("tr");
     [fmtD(r.t,1),MODO[r.m],exName(r),marcado(r)?acertou(r):r.m==="junto"?r.e+" ("+pct(r)+"% certas)":r.e,fmtS(r.ms),r.b===null?"—":r.b,r.q,diff(r,p)].forEach(t=>tr.append(el("td","",t)));
+    lixeira(tr,fmtD(r.t,1).replace(",",""),()=>{const h=loadHist(),k=exKey(r),i=h.findIndex(x=>x.t===r.t&&exKey(x)===k);if(i>=0)h.splice(i,1);if(aluno)saveHist();renderResumo(true);});
     tbd.append(tr);
   });
   tb.append(th,tbd);tw.append(tb);box.append(tw);
@@ -1894,7 +1909,7 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim, no Estudo ou na Avaliação, fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Toque em Praticar o que errei para abrir a escala já nessas tonalidades, com um botão para cada uma e um aviso dos graus que pedem mais atenção. Sair volta às opções de antes. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
+  resultados:["Resultados","Cada escala tocada até o fim, no Estudo ou na Avaliação, fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Todos os exercícios, mais abaixo, a lixeira no fim de cada linha exclui só aquela sessão, que sai também das contas por modo e tonalidade. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Toque em Praticar o que errei para abrir a escala já nessas tonalidades, com um botão para cada uma e um aviso dos graus que pedem mais atenção. Sair volta às opções de antes. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
   semMidi:"Dá para ver, ouvir e tocar junto. No fim do Estudo ou da Avaliação, você mesmo marca se acertou, e o resultado entra em Resultados. No Estudo, a pergunta aparece quando a escala foi tocada até o fim pelo menos uma vez."
 });
 
