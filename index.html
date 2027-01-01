@@ -264,6 +264,16 @@ select:disabled{opacity:.5}
 .mt-num[hidden]{display:none}
 .mt-pan :focus-visible{outline:3px solid var(--gv-foco);outline-offset:-2px}
 /* ===== fim do bloco Metrônomo ===== */
+/* ===== Praticar o que errei: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
+.foco-b{flex:none;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 8px 0;padding:4px 6px 4px 12px;border:1px solid var(--gv-pri);border-radius:9px;background:var(--gv-card);color:var(--gv-ink);font-size:15px;line-height:1.3}
+.foco-b[hidden]{display:none}
+.foco-b span{flex:0 1 auto;min-width:0}
+.foco-b button,button.foco-a{flex:none;width:auto;min-width:0;min-height:34px;margin:0;padding:4px 12px;border:1px solid var(--gv-line);border-radius:8px;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+.foco-b button[aria-pressed=true]{border-color:var(--gv-pri);background:var(--gv-pri);color:var(--gv-pri-ink)}
+.foco-b button.sai{margin-left:auto}
+button.foco-a{display:block;margin:4px 0 4px 1.1em;white-space:normal;text-align:left;border-color:var(--gv-pri)}
+.foco-b button:focus-visible,button.foco-a:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
+/* ===== fim do bloco Praticar o que errei ===== */
 /* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Usa as cores --gv-*. Mude nos três juntos. ===== */
 button.aj-bt{flex:none;box-sizing:border-box;display:inline-grid;place-items:center;width:34px;height:34px;min-width:0;margin:0;padding:0;border:1px solid var(--gv-line);border-radius:50%;background:var(--gv-bg);color:var(--gv-ink);font:inherit;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
 button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
@@ -305,7 +315,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v31/12 q</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v01/01 a</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -797,7 +807,7 @@ function renderAlunos(){
 }
 function setAluno(id){ // o que estava em andamento fica com o usuário anterior
   if(playing)stop();
-  prReset();GV.trocaAluno();TL.limpa();aluno=id;renderAlunos();
+  focoFim();prReset();GV.trocaAluno();TL.limpa();aluno=id;renderAlunos();
 }
 function openAluno(del){
   const n=$("alName");
@@ -919,7 +929,7 @@ function linhaTons(r,o,cels){
   };
   const cel=(t,[k,n])=>{const c=r.gm[t+'.'+k];return c&&c[0]+c[1]?`<b class="${cor(c)}" title="${n}: ${c[0]} de ${c[0]+c[1]} (${porCento(c[0],c[1])}%)${c[0]+c[1]<MIN_COR?'. A cor aparece a partir de '+MIN_COR+' respostas':''}">${c[0]}</b>`:'<i>–</i>'};
   const s=k=>Math.max(0,r[k]-l.reduce((a,x)=>a+x[k],0)),resto={ok:s('ok'),bad:s('bad')};
-  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}</td>${cels(r)}</tr>`
+  return `<tr><td><button type="button" class="tomb" data-tom="${r.id}" aria-expanded="${ab}">${r.nome}</button>${fraco(pior(gs).filter(x=>nomeG[x.t]),t=>nomeG[t],'os graus')}${fraco(l,o.tom,o.rot)}${!o.foco||o.foco(r.id)?FC.botao(r.id,l,o.semG&&o.semG(r.id)?[]:pior(gs).filter(x=>nomeG[x.t]),r.gm):''}</td>${cels(r)}</tr>`
     +linha(' tomh',o.tit,cols.map(x=>`<b>${x[1]}</b>`).join(''),'<td></td><td></td><td></td>')
     +l.slice().sort((a,b)=>a.t-b.t).map(x=>linha('',o.tom(x.t),cols.map(c=>cel(x.t,c)).join(''),cels(x))).join('')
     +(o.sem&&(resto.ok||resto.bad)?linha('',o.sem,'',cels(resto)):'');
@@ -1018,7 +1028,21 @@ function chart(a,title,f,top){ // linha de um exercício, uma marca por vez que 
 $("sumBtn").onclick=()=>{if(playing)stop();sumMax=50;renderResumo(false);$("resumo").showModal();$("resumo").scrollTop=0;};
 $("sumClose").onclick=()=>$("resumo").close();
 $("sumEx").addEventListener("change",()=>{renderResumo(true);$("resumo").scrollTop=0;});
-$("sumBody").addEventListener("click",abreTons);
+$("sumBody").addEventListener("click",e=>{if(!FC.clique(e))abreTons(e);});
+/* ---------- Praticar o que errei: a escala é tocada inteira, então os graus com mais erros aparecem como aviso, e cada tonalidade é um botão ---------- */
+let focoAntes=null; // {aval,s,k}: as opções de antes; null: fora da prática
+const focoFim=()=>{focoAntes=null;FC.some();};
+const focoVai=(s,k)=>{scaleEl.value=s;keyEl.value=k;refresh();cfgSave();};
+const FC=criaFoco({antes:$("kbwrap"),min:MIN_COR,abre({id,t,g}){
+  const i=id.indexOf("|"),m=id.slice(0,i),n=SCALES.findIndex(s=>s.n===id.slice(i+1));if(n<0)return;
+  const antes=focoAntes||{aval:evalMode,s:scaleEl.value,k:keyEl.value},s=SCALES[n];
+  setMode(m==="aval"||m==="solo");focoVai(n,t[0]);focoAntes=antes;
+  FC.mostra({txt:"Praticando o que você errou: "+s.n+(g.length?", atenção "+(g.length>1?"aos graus ":"ao grau ")+g.map(x=>romano(s.lab&&s.lab[x]||IV[x])).join(", "):"")+" em",
+    itens:t.map(k=>[k,keyEl.options[k].text]),atual:t[0],escolhe(k){if(playing)stop();focoVai(n,k);FC.marca(k);},
+    sai(){const a=focoAntes;focoFim();if(!a)return;setMode(a.aval);focoVai(a.s,a.k);}});
+  $("resumo").close();$("go").focus({preventScroll:true});
+}});
+scaleEl.addEventListener("change",focoFim);keyEl.addEventListener("change",()=>FC.marca(keyEl.value));
 $("aluno").addEventListener("change",()=>{
   const v=$("aluno").value;
   if(v==="+"||v==="-"){$("aluno").value=aluno;openAluno(v==="-");return;}
@@ -1465,6 +1489,23 @@ function criaTimeline(o){
     return r;
   }
 
+  /* onde o usuário mais demora: {rot, v, med}, em ms, ou null se nada se destaca. No 'pulso', a nota que mais atrasa; na 'janela', o marcador em
+     que o acerto mais demora ou, com um marcador só (uma nota depois da outra, no próprio tempo), a nota que mais demora a vir */
+  function demora(){
+    const g=new Map(),p=X.tipo==='pulso',bota=(k,v)=>{if(!k)return;const a=g.get(k)||[0,0];a[0]+=v;a[1]++;g.set(k,a);};
+    if(p)X.n.forEach(x=>{const r=mede(x);if(r.ok)bota(o.nome(x.n),r.d);});
+    else if(X.m.length===1){
+      const c=X.n.filter(x=>x.ok).sort((a,z)=>a.t-z.t),d=c.slice(1).map((x,i)=>x.t-c[i].t);
+      if(d.some(v=>v<45))return null;                      // notas juntas: é acorde ou são duas mãos
+      d.forEach((v,i)=>bota(o.nome(c[i+1].n),v));
+    }else X.m.forEach(m=>{const a=m.rs.filter(y=>y.ok).pop();if(a)bota(m.rot,a.t-m.t);});
+    if(g.size<2)return null;
+    let s=0,n=0,pior=null;
+    g.forEach((a,rot)=>{s+=a[0];n+=a[1];const v=a[0]/a[1];if(!pior||v>pior.v)pior={rot,v};});
+    const med=s/n;return (p?pior.v>=20&&pior.v-med>=10:pior.v>=med*1.15&&pior.v-med>=100)?{...pior,med}:null;
+  }
+  const tende=(s,n)=>{const v=Math.round(s/n);return Math.abs(v)>=10?', tendência a '+(v>0?'atrasar ':'adiantar ')+Math.abs(v)+' ms':'';};
+
   /* resumo em cima da linha */
   function resumo(){
     const c=cores(),out=[],bota=(t,cor)=>{const e=el('span','',t);if(cor)e.style.color=cor;out.push(e);},pl=(n,a,z)=>n+' '+(n===1?a:z);
@@ -1473,20 +1514,26 @@ function criaTimeline(o){
     if(!X.sel&&!X.on&&X.n.length){                         // terminou: a assertividade no tempo do click vem primeiro
       const k=noClick(),v=k.n?Math.round(k.ok/k.n*100):0;
       if(k.n){bota('No tempo do click: '+v+'%',v>=80?c.ok:v>=50?c.tarde:c.bad);out[0].style.fontWeight='800';bota('('+k.ok+' de '+pl(k.n,'nota','notas')+', folga de '+(k.varia?'até ':'')+'±'+seg(k.fol,2)+')');}
-      else if(X.tipo==='janela'&&o.click&&X.n.some(x=>x.ok!==null))bota('Tempo do click não medido: ligue o Som do Metrônomo');
+      else if(X.tipo==='janela'&&o.click&&X.n.some(x=>x.ok!==null))bota('Tempo do click não medido: ligue “Som ativado” no Metrônomo');
     }
     if(X.sel||!X.m.length&&!X.n.length);
     else if(X.tipo==='pulso'){
       const k={ok:0,cedo:0,tarde:0,bad:0};let s=0,a=0,n=0;
       X.n.forEach(x=>{const r=mede(x);if(r.ok===false)k.bad++;else if(r.ok){k[r.s]++;s+=r.d;a+=Math.abs(r.d);n++;}});
       bota('● '+k.ok+' no tempo',c.ok);bota('◀ '+pl(k.cedo,'adiantada','adiantadas'),c.cedo);bota('▶ '+pl(k.tarde,'atrasada','atrasadas'),c.tarde);bota('× '+pl(k.bad,'errada','erradas'),c.bad);
-      if(n){const v=Math.round(s/n);bota('Desvio médio: '+Math.round(a/n)+' ms'+(Math.abs(v)>=10?', tendência a '+(v>0?'atrasar ':'adiantar ')+Math.abs(v)+' ms':''));}
+      if(n)bota('Desvio médio: '+Math.round(a/n)+' ms'+tende(s,n));
+      const d=X.on?null:demora();if(d)bota('Você atrasa mais em: '+d.rot+' (+'+Math.round(d.v)+' ms)');
     }else{
       const r=[];let certas=0,fora=0;
       X.m.forEach(m=>m.rs.forEach(y=>{if(y.ok)r.push(y.t-m.t);}));
       X.n.forEach(x=>{if(x.ok)certas++;else if(x.ok===false)fora++;});
       bota('● '+pl(certas,'nota certa','notas certas'),c.ok);bota('× '+pl(fora,'errada','erradas'),c.bad);
+      if(!X.on){
+        const k=X.n.filter(x=>x.ok&&x.k!==undefined),z=f=>k.reduce((p,x)=>p+f(x.k),0);
+        if(k.length)bota('Desvio médio do click: '+Math.round(z(Math.abs)/k.length)+' ms'+tende(z(v=>v),k.length));
+      }
       if(r.length)bota('Tempo médio até acertar: '+seg(r.reduce((p,v)=>p+v,0)/r.length));
+      const d=X.on?null:demora();if(d)bota('Você demora mais em: '+d.rot+' ('+seg(d.v)+')');
     }
     res.replaceChildren(...out);
     cv.setAttribute('aria-label','Linha do tempo. '+res.textContent);
@@ -1699,6 +1746,36 @@ function criaMetronomo(o){
   return {mostra,ciclos:()=>+q(o.ciclos).value||0,compasso:()=>n,contagem:()=>+q('cont').value||0,numero(v){num.hidden=!v;if(v)num.textContent=v;}};
 }
 /* ===== fim do bloco Metrônomo ===== */
+/* ===== Praticar o que errei: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
+   botao(): o botão da linha de Resultados, com até 3 tons e 3 graus abaixo de 80% (a mesma conta de "Praticar mais").
+   mostra(): a faixa que avisa o que está sendo praticado, com um botão por item (opcional) e Sair, que volta ao que estava antes. */
+function criaFoco(o){ // {antes: elemento que fica logo abaixo da faixa, min: respostas mínimas, abre({id,t,g}), poucos: completa quando sobram menos de 3 itens}
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+  const box=el('div','foco-b');box.hidden=true;box.setAttribute('role','status');o.antes.before(box);
+  const some=()=>{box.hidden=true;box.replaceChildren();};
+  const marca=v=>box.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));
+  return {
+    some,marca,
+    // tons e graus: [{t,ok,bad}], do pior para o melhor; gm: {'tom.grau':[ok,bad]}
+    botao(id,tons,graus,gm){
+      const fr=a=>a.filter(x=>x.ok+x.bad>=o.min&&Math.round(x.ok/(x.ok+x.bad)*100)<80).slice(0,3).map(x=>x.t);
+      const t=fr(tons),g=fr(graus);if(!t.length&&!g.length)return '';
+      // onde os graus fracos foram mais errados; sem essa conta, onde houve mais erros
+      const er={};if(g.length)Object.entries(gm).forEach(([k,v])=>{const i=k.indexOf('.');if(i>0&&g.includes(k.slice(i+1)))er[k.slice(0,i)]=(er[k.slice(0,i)]||0)+v[1];});
+      const ord=tons.map(x=>[x.t,g.length&&Object.keys(er).length?er[x.t]||0:x.bad]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(x=>!t.includes(x));
+      if(!t.length)t.push(...ord.splice(0,3));
+      while(o.poucos&&t.length*(g.length||7)<3&&ord.length)t.push(ord.shift());
+      return t.length?'<button type="button" class="foco-a" data-foco="'+encodeURIComponent(JSON.stringify({id,t:t.map(Number),g}))+'">Praticar o que errei</button>':'';
+    },
+    clique(e){const b=e.target.closest('[data-foco]');if(!b)return false;o.abre(JSON.parse(decodeURIComponent(b.dataset.foco)));return true;},
+    mostra(c){ // {txt, itens:[[valor,nome]], atual, escolhe, sai}
+      const s=el('button','sai','Sair');s.type='button';s.title='Voltar às opções de antes';s.onclick=c.sai;
+      box.replaceChildren(el('span','',c.txt),...(c.itens||[]).map(([v,n])=>{const b=el('button','',n);b.type='button';b.dataset.v=v;b.onclick=()=>c.escolhe(v);return b;}),s);
+      marca(c.atual);box.hidden=false;
+    }
+  };
+}
+/* ===== fim do bloco Praticar o que errei ===== */
 /* ===== Ajuda: bloco igual nos três aplicativos (Harmony, Scale e Chord). Mude nos três juntos. =====
    O que muda de um aplicativo para outro vem em "o":
    app; depoisDe: o botão "?" fica à direita deste elemento; objetivo: [parágrafos]; faz: [itens]; passos: [itens];
@@ -1720,7 +1797,9 @@ function criaAjuda(o){
     ['Timeline',[
       ['Ativar timeline','Marque antes de tocar para registrar o tempo de cada nota. Desmarcada, nada é registrado.'],
       ['O que aparece','Uma linha do tempo com os marcadores do exercício e as notas que você tocou: no tempo, adiantadas, atrasadas ou erradas.'],
-      ['No tempo do click','No fim, mostra a porcentagem de notas tocadas dentro da folga permitida. A folga depende da velocidade e vai até 0,2 segundo para cada lado.'],
+      ['No tempo do click','No fim, mostra a porcentagem de notas tocadas dentro da folga permitida. A folga depende da velocidade e vai até 0,2 segundo para cada lado. Com um número de cliques em Avançar, a conta é sempre feita, com ou sem o som do click. Em OFF ou AUTO, só quando “Som ativado” está ligado no Metrônomo.'],
+      ['Tendência','O desvio médio em relação ao click e se você costuma adiantar ou atrasar.'],
+      ['Onde você mais demora','No fim, aponta o acorde, a escala ou a nota em que você mais demorou ou atrasou, quando a diferença para a sua média é clara.'],
       ['Ver tudo, − e +','Mostram o exercício inteiro ou mudam o zoom.']]],
     ['Gravações',[
       ['Gravar','Escolha a entrada de áudio, dê um nome, se quiser, e toque em Começar a gravar. O som vem do teclado ligado por USB, se ele aparecer na lista, ou do microfone.'],
@@ -1779,7 +1858,7 @@ criaAjuda({
       ["Relógio","Conta só enquanto a escala ou o click está tocando. A seta circular ao lado zera."]]]],
   fimClick:" Vai de 20 a 960, e cada clique é uma nota da escala. Isso muda em Avançar nota a cada. Acima de 240, a contagem do Countdown anda mais devagar que os cliques, para dar tempo de se preparar.",
   troca:["Avançar nota a cada","No Estudo, com Iniciar. Em OFF, a nota só muda quando você toca em Próximo. Em AUTO, o aplicativo não toca a escala: cada nota espera você acertar, e no fim a escala recomeça até completar os ciclos. De 1 a 20, é quantos cliques dura cada nota. A Avaliação tem as mesmas opções, com escolha separada: em AUTO, você toca a escala na sua velocidade e o aplicativo confere a ordem; em OFF e de 1 a 20, há uma nota da vez, e a que passa sem acerto conta como erro."],
-  resultados:["Resultados","Cada escala tocada até o fim, no Estudo ou na Avaliação, fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
+  resultados:["Resultados","Cada escala tocada até o fim, no Estudo ou na Avaliação, fica registrada com os erros, o tempo e a velocidade. Escolha um exercício no alto para ver a evolução e comparar com a vez anterior. Em Por modo e tonalidade, toque em uma linha para ver as tonalidades e, em cada uma, quantas vezes a nota de cada grau saiu sem erro, em verde a partir de 80%, amarelo a partir de 50% e vermelho abaixo. Com menos de 5 respostas, o número fica em cinza. “Praticar mais” mostra os graus e as tonalidades com menos de 80% sem erros, a partir de 5 respostas. Toque em Praticar o que errei para abrir a escala já nessas tonalidades, com um botão para cada uma e um aviso dos graus que pedem mais atenção. Sair volta às opções de antes. Os graus contam nota por nota, a partir desta versão, e só com o teclado MIDI: sem ele, não dá para saber qual nota falhou. Limpar este exercício apaga só os resultados do que está escolhido."],
   semMidi:"Dá para ver, ouvir e tocar junto. No fim do Estudo ou da Avaliação, você mesmo marca se acertou, e o resultado entra em Resultados. No Estudo, a pergunta aparece quando a escala foi tocada até o fim pelo menos uma vez."
 });
 
