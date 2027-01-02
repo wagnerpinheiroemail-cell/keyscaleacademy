@@ -320,6 +320,9 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 .bar{align-items:flex-end;gap:8px}
 
 .bar .lt-par,.bar .go{border-radius:8px}.bar .gv-par .gv-btn:first-child{border-radius:8px 0 0 8px}.bar .gv-par .gv-btn:last-child{border-radius:0 8px 8px 0}.bar .lt-par .lt-btn{border-radius:0 7px 7px 0}.bar .lt-par .mt-btn{border-radius:7px}
+/* ícone do metrônomo; até o tablet, ele fica no lugar da seta */
+#mtBtn{gap:6px}#mtBtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linejoin:round}
+@media (max-width:1420px){#mtBtn{gap:4px}#mtBtn svg{width:17px;height:17px}#mtBtn i{display:none}}
 @media (max-width:700px){main:has(#ltBox:not([hidden])){overflow-y:auto}}
 </style>
 </head>
@@ -327,7 +330,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
 <main>
   <div class="top">
     <div class="head">
-      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v02/01 a</small></h1>
+      <h1>Keyboard Scale Academy <small style="font-size:.5em;font-weight:600;color:var(--muted)">v02/01 b</small></h1>
       <div class="usr"><label for="aluno">Usuário</label><select id="aluno" autocomplete="off"></select><button class="sbtn" id="sumBtn">Resultados</button></div>
       <div class="tools">
         <button class="mbtn" id="midiBtn"><i aria-hidden="true"></i><span id="midiTxt">Conectar MIDI</span></button>
@@ -356,7 +359,7 @@ button.aj-bt:focus-visible{outline:3px solid var(--gv-foco);outline-offset:2px}
         <div class="cshow"><label for="show">Exibir</label><select id="show" autocomplete="off"><option value="notes">Notas</option><option value="int">Intervalos</option><option value="both">Notas e interv.</option><option value="fingR">Digitação – mão direita</option><option value="fingL">Digitação – mão esquerda</option><option value="none">Nenhum</option></select></div>
       </div>
       <div class="bar">
-        <div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan">Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div>
+        <div class="lt-par mt" id="mt"><button type="button" class="lt-btn mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtPan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 3.5h4.8L17.5 21.5h-15Z M3.9 16.5h12.2" stroke-width="1.7"/><path d="M10 16.5 20.5 2.5" stroke-width="1.7" stroke-linecap="round"/><path d="m15.4 5.4 4 3-1.9 2.5-4-3Z" fill="currentColor" stroke="none"/></svg>Metrônomo <b id="mtVal"></b><i aria-hidden="true"></i></button></div>
         <div class="fimb" id="fimb">
         <div class="tmr" title="Tempo praticado (só conta enquanto a escala ou o click toca)"><span>Tempo</span><b id="tm">00:00</b><button class="ib" id="tmr" aria-label="Zerar o tempo praticado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
         <button class="go" id="go">Iniciar</button>
